@@ -23,6 +23,9 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: HTML Dosyasini Tasi
+        run: mkdir -p app/src/main/assets && cp index.html app/src/main/assets/index.html
+
       - name: Debug APK Olustur
         run: gradle assembleDebug --no-daemon
 
