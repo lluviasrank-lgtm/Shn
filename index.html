@@ -1,0 +1,3573 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F8BBD0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Zeynep – Kişisel Yaşam ve Sağlık Asistanı</title>
+  <style>
+    :root {
+      --bg: #FFF7F9;
+      --bg-grad-1: #FCE4EC;
+      --bg-grad-2: #EDE4FA;
+      --bg-grad-3: #FFF9F4;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #FFFFFF;
+      --surface-soft: #FDF2F6;
+      --surface-lila: #F3ECFC;
+      --surface-cream: #FFF8EE;
+      --text: #3D2835;
+      --text-muted: #7C6070;
+      --text-soft: #A08495;
+      --pink: #EC8DB0;
+      --pink-deep: #C45C84;
+      --powder: #F8BBD0;
+      --rose: #B56576;
+      --lila: #B89AD9;
+      --lila-deep: #7F5CA8;
+      --cream: #FFF3E6;
+      --mint: #53B98A;
+      --mint-bg: #E6F8EF;
+      --blue: #5DA9E9;
+      --blue-bg: #E8F4FE;
+      --amber: #E5A93B;
+      --amber-bg: #FEF6E5;
+      --danger: #D9536F;
+      --danger-bg: #FDECEF;
+      --border: rgba(196, 92, 132, 0.14);
+      --shadow: 0 10px 28px rgba(181, 101, 118, 0.12);
+      --shadow-sm: 0 4px 14px rgba(181, 101, 118, 0.09);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --nav-height: 70px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+    }
+
+    body.dark {
+      --bg: #1B131C;
+      --bg-grad-1: #2A1926;
+      --bg-grad-2: #221B31;
+      --bg-grad-3: #1E171E;
+      --surface: rgba(41, 29, 43, 0.88);
+      --surface-solid: #2B1F2E;
+      --surface-soft: #352436;
+      --surface-lila: #2E2540;
+      --surface-cream: #34292B;
+      --text: #FCEEF4;
+      --text-muted: #D2B8C6;
+      --text-soft: #A58799;
+      --pink: #F098B9;
+      --pink-deep: #F4A8C4;
+      --powder: #4C2C3E;
+      --rose: #D9859B;
+      --lila: #C6AEE3;
+      --lila-deep: #D5C2ED;
+      --cream: #3A2C2E;
+      --mint: #62CA9A;
+      --mint-bg: rgba(98, 202, 154, 0.15);
+      --blue: #70B8F5;
+      --blue-bg: rgba(112, 184, 245, 0.15);
+      --amber: #F0BA54;
+      --amber-bg: rgba(240, 186, 84, 0.15);
+      --danger: #F0738D;
+      --danger-bg: rgba(240, 115, 141, 0.15);
+      --border: rgba(240, 152, 185, 0.18);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(155deg, var(--bg-grad-1) 0%, var(--bg-grad-3) 45%, var(--bg-grad-2) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    /* Ambient floating hearts & flowers */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .ambient-float {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      font-size: 18px;
+      filter: blur(0.2px);
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0) rotate(0deg) scale(0.8); opacity: 0; }
+      12% { opacity: 0.45; }
+      85% { opacity: 0.28; }
+      100% { transform: translateY(-110vh) translateX(28px) rotate(320deg) scale(1.1); opacity: 0; }
+    }
+
+    /* App Shell */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-top: var(--safe-top);
+      padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 18px);
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(255, 247, 249, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    body.dark .topbar {
+      background: rgba(27, 19, 28, 0.76);
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .topbar-title-wrap {
+      min-width: 0;
+    }
+    .topbar-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+      font-size: 16px;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn svg { width: 19px; height: 19px; }
+
+    /* Views */
+    .views-wrap {
+      padding: 14px 14px 20px;
+      flex: 1;
+    }
+    .view {
+      display: none;
+      animation: viewFade 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .view.active { display: block; }
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+    .card-soft-pink { background: linear-gradient(145deg, rgba(252,228,236,0.92), rgba(255,255,255,0.92)); }
+    .card-soft-lila { background: linear-gradient(145deg, rgba(237,228,250,0.92), rgba(255,255,255,0.92)); }
+    .card-soft-blue { background: linear-gradient(145deg, rgba(227,242,253,0.92), rgba(255,255,255,0.92)); }
+    .card-soft-cream { background: linear-gradient(145deg, rgba(255,243,230,0.92), rgba(255,255,255,0.92)); }
+    body.dark .card-soft-pink { background: linear-gradient(145deg, rgba(72,38,56,0.9), rgba(43,31,46,0.92)); }
+    body.dark .card-soft-lila { background: linear-gradient(145deg, rgba(55,41,76,0.9), rgba(43,31,46,0.92)); }
+    body.dark .card-soft-blue { background: linear-gradient(145deg, rgba(31,52,74,0.9), rgba(43,31,46,0.92)); }
+    body.dark .card-soft-cream { background: linear-gradient(145deg, rgba(64,47,42,0.9), rgba(43,31,46,0.92)); }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .card-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Home Hero */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #F9DCE6 0%, #EFE5FA 55%, #FFF4EA 100%);
+      border: 1px solid rgba(255,255,255,0.8);
+      padding: 20px 18px;
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    body.dark .hero-card {
+      background: linear-gradient(135deg, #432338 0%, #312346 58%, #3B282E 100%);
+      border-color: var(--border);
+    }
+    .hero-card::after {
+      content: "🌸";
+      position: absolute;
+      right: -8px;
+      bottom: -14px;
+      font-size: 86px;
+      opacity: 0.18;
+      transform: rotate(-12deg);
+      pointer-events: none;
+    }
+    .hero-date {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--pink-deep);
+      margin-bottom: 4px;
+    }
+    .hero-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .hero-greeting {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+    .hero-quote {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 15px;
+      background: rgba(255,255,255,0.58);
+      font-size: 13px;
+      font-style: italic;
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.7);
+      position: relative;
+      z-index: 1;
+    }
+    body.dark .hero-quote {
+      background: rgba(0,0,0,0.2);
+      border-color: var(--border);
+    }
+
+    /* Home Grid */
+    .home-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .home-tile {
+      border-radius: 22px;
+      padding: 15px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      width: 100%;
+      color: var(--text);
+    }
+    .home-tile:active { transform: scale(0.97); }
+    .home-tile.full { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
+    .tile-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .tile-label { font-size: 13px; font-weight: 700; color: var(--text); }
+    .tile-value { font-size: 18px; font-weight: 800; color: var(--pink-deep); line-height: 1.2; }
+    .tile-meta { font-size: 11px; color: var(--text-muted); }
+
+    /* Progress bar */
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background: rgba(181, 101, 118, 0.14);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--pink), var(--lila));
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .progress-fill.blue { background: linear-gradient(90deg, #6FC3F7, #3E92CC); }
+    .progress-fill.mint { background: linear-gradient(90deg, #6CD4A3, #43A77A); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 15px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.2s ease, background 0.2s ease;
+      font-family: inherit;
+      color: #fff;
+      background: linear-gradient(135deg, var(--pink-deep), var(--rose));
+      box-shadow: 0 5px 14px rgba(196, 92, 132, 0.26);
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 12px; }
+    .btn-block { width: 100%; }
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--pink-deep);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+    .btn-lila {
+      background: linear-gradient(135deg, var(--lila-deep), var(--lila));
+      box-shadow: 0 5px 14px rgba(127, 92, 168, 0.24);
+    }
+    .btn-blue {
+      background: linear-gradient(135deg, #4B9CE2, #69BDF2);
+      box-shadow: 0 5px 14px rgba(75, 156, 226, 0.24);
+    }
+    .btn-mint {
+      background: linear-gradient(135deg, #43A77A, #62CA9A);
+      box-shadow: 0 5px 14px rgba(67, 167, 122, 0.22);
+    }
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      box-shadow: none;
+      border: 1px solid rgba(217, 83, 111, 0.22);
+    }
+
+    /* Forms */
+    .form-group { margin-bottom: 11px; }
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--pink-deep);
+      box-shadow: 0 0 0 3px rgba(236, 141, 176, 0.22);
+    }
+    .textarea { resize: vertical; min-height: 76px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* Chips & Tags */
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      padding: 7px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .chip.active {
+      background: var(--pink-deep);
+      color: #fff;
+      border-color: var(--pink-deep);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-pink { background: var(--surface-soft); color: var(--pink-deep); }
+    .badge-lila { background: var(--surface-lila); color: var(--lila-deep); }
+    .badge-mint { background: var(--mint-bg); color: var(--mint); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+
+    /* Segmented Tabs */
+    .seg-tabs {
+      display: flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+    .seg-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+    .seg-tab.active {
+      background: var(--surface-solid);
+      color: var(--pink-deep);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Calendar */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .cal-month { font-size: 15px; font-weight: 700; text-transform: capitalize; }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      text-align: center;
+    }
+    .cal-dow {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-soft);
+      padding-bottom: 4px;
+    }
+    .cal-day {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .cal-day:active { transform: scale(0.92); }
+    .cal-day.empty { cursor: default; pointer-events: none; }
+    .cal-day.today { border-color: var(--pink-deep); font-weight: 800; }
+    .cal-day.selected { background: var(--lila-deep); color: #fff; }
+    .cal-day.period { background: #F5A3C0; color: #541530; }
+    body.dark .cal-day.period { background: #B84D76; color: #FFF; }
+    .cal-day.predicted { background: rgba(245, 163, 192, 0.25); border: 1px dashed var(--pink-deep); }
+    .cal-day.birthday { background: #FDE7B0; color: #6B4400; }
+    body.dark .cal-day.birthday { background: #6B4F19; color: #FFF2CF; }
+    .cal-dots {
+      display: flex;
+      gap: 2px;
+      position: absolute;
+      bottom: 4px;
+    }
+    .cal-dot { width: 4px; height: 4px; border-radius: 50%; }
+
+    /* List Items */
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      margin-bottom: 9px;
+      transition: transform 0.15s ease;
+    }
+    .list-item-main { flex: 1; min-width: 0; }
+    .list-item-title { font-size: 14px; font-weight: 700; color: var(--text); }
+    .list-item-title.done { text-decoration: line-through; color: var(--text-soft); }
+    .list-item-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .list-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    /* Check toggle */
+    .check-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 800;
+      flex-shrink: 0;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .check-btn.checked {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: #fff;
+      transform: scale(1.08);
+    }
+
+    /* Water bottle */
+    .water-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 8px 0 14px;
+    }
+    .bottle-wrap {
+      width: 122px;
+      height: 196px;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .water-stats { flex: 1; min-width: 0; }
+    .water-big { font-size: 28px; font-weight: 800; color: var(--blue); line-height: 1.1; }
+    .water-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* Mood Grid */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mood-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      border-radius: 16px;
+      padding: 10px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      color: var(--text);
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+      font-family: inherit;
+    }
+    .mood-btn .emoji { font-size: 24px; }
+    .mood-btn .label { font-size: 10px; font-weight: 700; text-align: center; }
+    .mood-btn.active {
+      border-color: var(--pink-deep);
+      background: var(--surface-soft);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Birthday Avatar */
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #FCE4EC, #E6D9F5);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--pink-deep);
+      flex-shrink: 0;
+      border: 2px solid var(--surface-solid);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Romantic Heart Interactive */
+    .heart-box {
+      text-align: center;
+      padding: 18px 14px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #FCE4EC, #F3E5F5);
+      border: 1px solid rgba(255,255,255,0.8);
+      margin-bottom: 14px;
+    }
+    body.dark .heart-box {
+      background: linear-gradient(145deg, #422036, #2F2142);
+      border-color: var(--border);
+    }
+    .big-heart-btn {
+      width: 96px;
+      height: 96px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      animation: heartbeat 1.8s ease-in-out infinite;
+      transition: transform 0.2s ease;
+    }
+    .big-heart-btn:active { transform: scale(1.22); }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.09); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.06); }
+      70% { transform: scale(1); }
+    }
+    .secret-msg {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--pink-deep);
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Love Counter */
+    .love-counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin: 10px 0;
+    }
+    .lc-box {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 4px;
+      text-align: center;
+    }
+    .lc-num { font-size: 20px; font-weight: 800; color: var(--pink-deep); line-height: 1.1; }
+    .lc-lbl { font-size: 10px; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
+
+    /* Envelope letters */
+    .letter-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .letter-card:active { transform: scale(0.98); }
+    .letter-body {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+    .letter-card.open .letter-body { display: block; animation: viewFade 0.25s ease; }
+
+    /* Photo Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .gallery-item {
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .gallery-item img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-caption {
+      padding: 8px 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Notice / Disclaimer */
+    .notice-box {
+      padding: 11px 13px;
+      border-radius: 14px;
+      font-size: 12px;
+      line-height: 1.45;
+      background: var(--amber-bg);
+      color: var(--text);
+      border: 1px solid rgba(229, 169, 59, 0.28);
+      margin-bottom: 12px;
+    }
+    .notice-box.pink {
+      background: var(--surface-soft);
+      border-color: var(--border);
+    }
+    .notice-box.mint {
+      background: var(--mint-bg);
+      border-color: rgba(83, 185, 138, 0.3);
+    }
+
+    /* Toggle Switch */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .switch-row:last-child { border-bottom: none; }
+    .switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider-round {
+      position: absolute;
+      inset: 0;
+      background: rgba(160, 132, 149, 0.35);
+      border-radius: 99px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .slider-round::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.18);
+    }
+    .switch input:checked + .slider-round { background: var(--pink-deep); }
+    .switch input:checked + .slider-round::before { transform: translateX(20px); }
+
+    /* Stat KPI grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .kpi-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px;
+      text-align: center;
+    }
+    .kpi-num { font-size: 22px; font-weight: 800; color: var(--pink-deep); }
+    .kpi-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
+
+    /* SVG Chart container */
+    .chart-box {
+      width: 100%;
+      overflow: hidden;
+      padding-top: 4px;
+    }
+    .chart-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 520px;
+      height: calc(var(--nav-height) + var(--safe-bottom));
+      padding: 6px 8px calc(6px + var(--safe-bottom));
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      z-index: 40;
+      box-shadow: 0 -6px 24px rgba(181, 101, 118, 0.1);
+    }
+    body.dark .bottom-nav {
+      background: rgba(34, 24, 37, 0.9);
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.32);
+    }
+    .nav-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 5px 2px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+    .nav-btn svg { width: 22px; height: 22px; }
+    .nav-btn span { font-size: 10px; font-weight: 700; }
+    .nav-btn.active {
+      color: var(--pink-deep);
+      background: var(--surface-soft);
+    }
+
+    /* Splash Screen */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: linear-gradient(155deg, #FCE4EC 0%, #FFF9F4 48%, #EAE0FA 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    body.dark .splash-screen {
+      background: linear-gradient(155deg, #2D1827 0%, #1B131C 50%, #241A36 100%);
+    }
+    .splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-logo {
+      width: 104px;
+      height: 104px;
+      border-radius: 30px;
+      box-shadow: 0 18px 40px rgba(196, 92, 132, 0.25);
+      margin-bottom: 18px;
+      animation: splashPop 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes splashPop {
+      0% { transform: scale(0.7) translateY(14px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .splash-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .splash-greet {
+      font-size: 16px;
+      color: var(--pink-deep);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .splash-quote {
+      max-width: 300px;
+      font-size: 14px;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* PIN Lock Screen */
+    .pin-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: linear-gradient(160deg, var(--bg-grad-1), var(--bg-grad-3), var(--bg-grad-2));
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .pin-overlay.active { display: flex; }
+    .pin-dots {
+      display: flex;
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+    .pin-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--pink-deep);
+      background: transparent;
+      transition: background 0.15s ease;
+    }
+    .pin-dot.filled { background: var(--pink-deep); }
+    .pin-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 72px);
+      gap: 14px;
+    }
+    .pin-key {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+    .pin-key:active { transform: scale(0.92); background: var(--surface-soft); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(34, 18, 29, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 490px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: var(--surface-solid);
+      border-radius: 26px;
+      padding: 20px 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      animation: sheetUp 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes sheetUp {
+      from { transform: translateY(34px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-title { font-size: 18px; font-weight: 800; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(16px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      z-index: 120;
+      background: var(--text);
+      color: var(--bg);
+      padding: 11px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      max-width: 90vw;
+      text-align: center;
+      pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* Confetti / Sparkle FX Layer */
+    .fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 110;
+      overflow: hidden;
+    }
+    .fx-piece {
+      position: absolute;
+      font-size: 20px;
+      animation: fxBurst 1.35s ease-out forwards;
+    }
+    @keyframes fxBurst {
+      0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.15) rotate(var(--rot)); opacity: 0; }
+    }
+
+    /* Range slider */
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--pink-deep);
+      height: 6px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 20px 12px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .code-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text);
+      margin-top: 8px;
+    }
+    .hidden { display: none !important; }
+    .mt-1 { margin-top: 6px; }
+    .mt-2 { margin-top: 12px; }
+    .mb-1 { margin-bottom: 6px; }
+    .mb-2 { margin-bottom: 12px; }
+    .text-center { text-align: center; }
+    .flex-gap { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <!-- Ambient Floating Flowers & Hearts -->
+  <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+  <!-- Burst Effects Layer -->
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Animated Splash Screen -->
+  <div class="splash-screen" id="splashScreen">
+    <svg class="splash-logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Zeynep Logosu">
+      <defs>
+        <linearGradient id="logoBg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FCE4EC" />
+          <stop offset="100%" stop-color="#F8BBD0" />
+        </linearGradient>
+        <linearGradient id="petalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#FFFFFF" />
+          <stop offset="100%" stop-color="#F48FB1" />
+        </linearGradient>
+      </defs>
+      <rect width="120" height="120" rx="30" fill="url(#logoBg)" />
+      <!-- Delicate flower petals -->
+      <g transform="translate(60,48)">
+        <ellipse cx="0" cy="-19" rx="11" ry="18" fill="url(#petalGrad)" />
+        <ellipse cx="0" cy="-19" rx="11" ry="18" fill="url(#petalGrad)" transform="rotate(72)" />
+        <ellipse cx="0" cy="-19" rx="11" ry="18" fill="url(#petalGrad)" transform="rotate(144)" />
+        <ellipse cx="0" cy="-19" rx="11" ry="18" fill="url(#petalGrad)" transform="rotate(216)" />
+        <ellipse cx="0" cy="-19" rx="11" ry="18" fill="url(#petalGrad)" transform="rotate(288)" />
+        <circle cx="0" cy="0" r="10" fill="#FFE082" />
+        <!-- Tiny heart inside center -->
+        <path d="M0 4.5 C-5 0 -7 -3 -4 -5.5 C-2 -7 0 -5 0 -3.5 C0 -5 2 -7 4 -5.5 C7 -3 5 0 0 4.5 Z" fill="#C45C84" />
+      </g>
+      <text x="60" y="102" text-anchor="middle" font-family="Georgia, serif" font-size="21" font-weight="bold" fill="#8E3B5D" letter-spacing="1.2">Zeynep</text>
+    </svg>
+    <div class="splash-title">Hoş geldin Zeynep 🌸</div>
+    <div class="splash-greet" id="splashGreet">Günaydın çiçeğim. ❤️</div>
+    <div class="splash-quote" id="splashQuote">"Sen benim en güzel çiçeğimsin."</div>
+    <button class="btn" id="enterAppBtn" type="button">Günüme Başla ✨</button>
+  </div>
+
+  <!-- PIN Lock Overlay -->
+  <div class="pin-overlay" id="pinOverlay">
+    <div style="font-size:40px;margin-bottom:6px;">🔒</div>
+    <div style="font-size:20px;font-weight:800;">Zeynep Kilitli</div>
+    <div class="card-sub" id="pinPromptText">Devam etmek için 4 haneli PIN kodunu gir</div>
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+    </div>
+    <div class="pin-pad" id="pinPad"></div>
+    <button class="btn btn-soft btn-sm mt-2 hidden" id="bioUnlockBtn" type="button">Biyometrik Giriş</button>
+  </div>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-logo">
+          <svg viewBox="0 0 120 120" width="38" height="38" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="120" rx="28" fill="#F8BBD0" />
+            <g transform="translate(60,54)">
+              <ellipse cx="0" cy="-20" rx="12" ry="19" fill="#FFF" />
+              <ellipse cx="0" cy="-20" rx="12" ry="19" fill="#FFF" transform="rotate(72)" />
+              <ellipse cx="0" cy="-20" rx="12" ry="19" fill="#FFF" transform="rotate(144)" />
+              <ellipse cx="0" cy="-20" rx="12" ry="19" fill="#FFF" transform="rotate(216)" />
+              <ellipse cx="0" cy="-20" rx="12" ry="19" fill="#FFF" transform="rotate(288)" />
+              <circle cx="0" cy="0" r="10" fill="#FFE082" />
+              <path d="M0 5 C-6 0 -7 -3 -4 -5 C-2 -6.5 0 -4.5 0 -3 C0 -4.5 2 -6.5 4 -5 C7 -3 6 0 0 5 Z" fill="#C45C84" />
+            </g>
+          </svg>
+        </div>
+        <div class="topbar-title-wrap">
+          <div class="topbar-title" id="topbarTitle">Zeynep</div>
+          <div class="topbar-subtitle" id="topbarSubtitle">Kişisel Yaşam ve Sağlık Asistanı</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggleBtn" type="button" title="Tema Değiştir" aria-label="Tema Değiştir">🌙</button>
+        <button class="icon-btn" id="statsQuickBtn" type="button" title="İstatistikler" aria-label="İstatistikler">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-3"/></svg>
+        </button>
+        <button class="icon-btn" id="settingsQuickBtn" type="button" title="Ayarlar" aria-label="Ayarlar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="views-wrap">
+      <!-- HOME VIEW -->
+      <section class="view active" id="view-home">
+        <div class="hero-card">
+          <div class="hero-date" id="homeDate"></div>
+          <div class="hero-title">Hoş geldin Zeynep 🌸</div>
+          <div class="hero-greeting" id="homeGreeting"></div>
+          <div class="hero-quote" id="homeQuote"></div>
+        </div>
+
+        <div class="home-grid">
+          <button class="home-tile card-soft-pink" type="button" data-go="cycle">
+            <div class="tile-icon" style="background:rgba(236,141,176,0.22);">🌸</div>
+            <div class="tile-label">Regl takibi</div>
+            <div class="tile-value" id="homeCycleVal">-</div>
+            <div class="tile-meta" id="homeCycleMeta">Döngü bilgisi</div>
+          </button>
+
+          <button class="home-tile card-soft-lila" type="button" data-go="vitamins">
+            <div class="tile-icon" style="background:rgba(184,154,217,0.25);">💊</div>
+            <div class="tile-label">Günlük vitaminler</div>
+            <div class="tile-value" id="homeVitVal">0/0</div>
+            <div class="progress-track"><div class="progress-fill mint" id="homeVitBar" style="width:0%"></div></div>
+            <div class="tile-meta" id="homeVitMeta">Bugünkü durum</div>
+          </button>
+
+          <button class="home-tile card-soft-blue" type="button" data-go="water">
+            <div class="tile-icon" style="background:rgba(93,169,233,0.22);">💧</div>
+            <div class="tile-label">Su tüketimi</div>
+            <div class="tile-value" id="homeWaterVal" style="color:var(--blue)">0 / 2 L</div>
+            <div class="progress-track"><div class="progress-fill blue" id="homeWaterBar" style="width:0%"></div></div>
+            <div class="tile-meta" id="homeWaterMeta">Hedefe doğru</div>
+          </button>
+
+          <button class="home-tile card-soft-cream" type="button" data-go="birthdays">
+            <div class="tile-icon" style="background:rgba(229,169,59,0.22);">🎂</div>
+            <div class="tile-label">Yaklaşan doğum günleri</div>
+            <div class="tile-value" id="homeBdayVal" style="font-size:15px;">-</div>
+            <div class="tile-meta" id="homeBdayMeta">Arkadaş takvimi</div>
+          </button>
+
+          <button class="home-tile" type="button" data-go="mood">
+            <div class="tile-icon" style="background:var(--surface-soft);">😊</div>
+            <div class="tile-label">Bugünkü ruh halim</div>
+            <div class="tile-value" id="homeMoodVal" style="font-size:16px;">Seçilmedi</div>
+            <div class="tile-meta" id="homeMoodMeta">Nasıl hissediyorsun?</div>
+          </button>
+
+          <button class="home-tile" type="button" data-go="agenda">
+            <div class="tile-icon" style="background:var(--surface-lila);">📅</div>
+            <div class="tile-label">Günlük ajanda</div>
+            <div class="tile-value" id="homeAgendaVal" style="font-size:16px;">0 görev</div>
+            <div class="tile-meta" id="homeAgendaMeta">Planlarını görüntüle</div>
+          </button>
+
+          <button class="home-tile full card-soft-pink" type="button" data-go="love">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="tile-icon" style="background:rgba(196,92,132,0.18);">❤️</div>
+              <div>
+                <div class="tile-label">Çiçeğime sürpriz</div>
+                <div class="tile-meta" id="homeLoveMeta">Birlikte geçirilen gün sayacı ve aşk mektupları</div>
+              </div>
+            </div>
+            <span style="font-size:20px;">💌</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- CYCLE VIEW -->
+      <section class="view" id="view-cycle">
+        <div class="notice-box">
+          <strong>Bilgilendirme:</strong> Tahmini regl tarihleri kesin sonuç olarak sunulmaz. Bu uygulama tıbbi teşhis veya doğum kontrol yöntemi olarak kullanılmamalıdır.
+        </div>
+
+        <div class="card card-soft-pink">
+          <div class="card-header">
+            <div class="card-title">🌸 Döngü Özeti</div>
+            <span class="badge badge-pink" id="cycleStatusBadge">Takip Ediliyor</span>
+          </div>
+          <div class="kpi-grid" style="margin-bottom:8px;">
+            <div class="kpi-card">
+              <div class="kpi-num" id="cycleDaysLeft">-</div>
+              <div class="kpi-lbl" id="cycleDaysLabel">Regle kalan gün</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-num" id="cycleAvgLen">28</div>
+              <div class="kpi-lbl">Ort. döngü süresi (gün)</div>
+            </div>
+          </div>
+          <div class="card-sub" id="cycleNextPredText">Tahmini sonraki regl: -</div>
+          <div class="card-sub mt-1" id="cycleIrregularityText">Döngü düzeni: -</div>
+          <div class="flex-gap mt-2">
+            <button class="btn btn-sm" id="openCycleModalBtn" type="button">+ Regl Kaydı Ekle</button>
+            <button class="btn btn-soft btn-sm" id="cycleReminderBtn" type="button">Hatırlatma: 2 gün önce</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="cal-header">
+            <button class="icon-btn" id="cyclePrevMonth" type="button" aria-label="Önceki ay">‹</button>
+            <div class="cal-month" id="cycleCalMonth"></div>
+            <button class="icon-btn" id="cycleNextMonth" type="button" aria-label="Sonraki ay">›</button>
+          </div>
+          <div class="cal-grid" id="cycleCalGrid"></div>
+          <div class="flex-gap mt-2" style="font-size:11px;color:var(--text-muted);">
+            <span>🩷 Regl günü</span>
+            <span>◌ Tahmini regl</span>
+            <span>● Belirti kaydı</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📝 Günlük Belirtiler</div>
+            <input type="date" class="input" id="symptomDateInput" style="width:auto;padding:6px 10px;font-size:12px;" />
+          </div>
+          <div class="chip-wrap mb-2" id="symptomChips"></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="painSlider">Ağrı seviyesi: <strong id="painValLabel">1</strong>/10</label>
+              <input type="range" id="painSlider" min="0" max="10" value="0" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bleedFlowSelect">Kanama yoğunluğu</label>
+              <select class="select" id="bleedFlowSelect">
+                <option value="">Yok / Seçilmedi</option>
+                <option value="Hafif">Hafif</option>
+                <option value="Orta">Orta</option>
+                <option value="Yoğun">Yoğun</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-block btn-sm" id="saveSymptomBtn" type="button">Belirtileri Kaydet</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📋 Önceki Regl Tarihleri</div>
+          </div>
+          <div id="cycleHistoryList"></div>
+        </div>
+      </section>
+
+      <!-- VITAMINS VIEW -->
+      <section class="view" id="view-vitamins">
+        <div class="card card-soft-lila">
+          <div class="card-header">
+            <div class="card-title">💊 Günlük Vitamin Takibi</div>
+            <span class="badge badge-mint" id="vitPercentBadge">%0</span>
+          </div>
+          <div style="font-size:16px;font-weight:700;" id="vitSummaryText">Bugünkü vitaminlerin: 0/0 tamamlandı.</div>
+          <div class="progress-track mt-1" style="height:12px;">
+            <div class="progress-fill mint" id="vitMainBar" style="width:0%"></div>
+          </div>
+          <div class="flex-gap mt-2">
+            <button class="btn btn-lila btn-sm" id="openVitModalBtn" type="button">+ Vitamin / İlaç Ekle</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Hızlı Ekle</div>
+          </div>
+          <div class="chip-wrap" id="vitPresetChips"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Vitamin Listem</div>
+            <span class="card-sub" id="vitDateLabel">Bugün</span>
+          </div>
+          <div id="vitList"></div>
+        </div>
+      </section>
+
+      <!-- WATER VIEW -->
+      <section class="view" id="view-water">
+        <div class="card card-soft-blue">
+          <div class="card-header">
+            <div class="card-title">💧 Su Tüketimi</div>
+            <button class="btn btn-soft btn-sm" id="waterGoalBtn" type="button">Hedef Ayarla</button>
+          </div>
+          <div class="water-stage">
+            <div class="bottle-wrap">
+              <svg viewBox="0 0 120 190" width="122" height="196" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <clipPath id="bottleClip">
+                    <path d="M40 22 L80 22 L80 42 C98 54 104 72 104 92 L104 164 C104 176 94 184 82 184 L38 184 C26 184 16 176 16 164 L16 92 C16 72 22 54 40 42 Z" />
+                  </clipPath>
+                  <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#79C7F9" />
+                    <stop offset="100%" stop-color="#3E92CC" />
+                  </linearGradient>
+                </defs>
+                <!-- Cap -->
+                <rect x="38" y="6" width="44" height="16" rx="6" fill="#B8DDF7" stroke="#5DA9E9" stroke-width="2" />
+                <!-- Glass background -->
+                <path d="M40 22 L80 22 L80 42 C98 54 104 72 104 92 L104 164 C104 176 94 184 82 184 L38 184 C26 184 16 176 16 164 L16 92 C16 72 22 54 40 42 Z" fill="rgba(255,255,255,0.55)" stroke="#5DA9E9" stroke-width="3" />
+                <!-- Animated water level -->
+                <g clip-path="url(#bottleClip)">
+                  <rect id="waterRect" x="10" y="184" width="100" height="0" fill="url(#waterGrad)" style="transition: y 0.6s cubic-bezier(0.22,1,0.36,1), height 0.6s cubic-bezier(0.22,1,0.36,1);" />
+                  <ellipse id="waterTopWave" cx="60" cy="184" rx="46" ry="5" fill="#A5DCFD" opacity="0.85" style="transition: cy 0.6s cubic-bezier(0.22,1,0.36,1);" />
+                </g>
+                <!-- Shine -->
+                <path d="M30 82 L30 156" stroke="rgba(255,255,255,0.6)" stroke-width="5" stroke-linecap="round" />
+                <text id="waterBottlePct" x="60" y="122" text-anchor="middle" font-size="19" font-weight="800" fill="#1D4E73">0%</text>
+              </svg>
+            </div>
+            <div class="water-stats">
+              <div class="water-big" id="waterMainValue">0 / 2 L</div>
+              <div class="card-sub mt-1" id="waterMlValue">0 ml içildi</div>
+              <div class="card-sub mt-1" id="waterRemainText" style="font-weight:700;color:var(--pink-deep);">Hedefine 2000 ml kaldı!</div>
+              <div class="progress-track mt-2"><div class="progress-fill blue" id="waterBar" style="width:0%"></div></div>
+            </div>
+          </div>
+          <div class="notice-box mint hidden" id="waterDoneBanner">Harikasın çiçeğim, bugün su hedefini tamamladın! 💧</div>
+
+          <div class="water-quick-grid">
+            <button class="btn btn-blue btn-sm" type="button" data-add-water="100">+100 ml</button>
+            <button class="btn btn-blue btn-sm" type="button" data-add-water="200">+200 ml</button>
+            <button class="btn btn-blue btn-sm" type="button" data-add-water="250">+250 ml</button>
+            <button class="btn btn-blue btn-sm" type="button" data-add-water="500">+500 ml</button>
+            <button class="btn btn-blue btn-sm" type="button" data-add-water="1000">+1 Litre</button>
+            <button class="btn btn-soft btn-sm" id="customWaterBtn" type="button">Özel ml</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📊 Tüketim Grafiği</div>
+            <div class="seg-tabs" style="margin:0;width:auto;">
+              <button class="seg-tab active" type="button" data-water-range="week">Haftalık</button>
+              <button class="seg-tab" type="button" data-water-range="month">Aylık</button>
+            </div>
+          </div>
+          <div class="chart-box" id="waterChartBox"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Bugünkü Su Kayıtları</div>
+          </div>
+          <div id="waterLogsList"></div>
+        </div>
+      </section>
+
+      <!-- BIRTHDAYS VIEW -->
+      <section class="view" id="view-birthdays">
+        <div class="card card-soft-cream">
+          <div class="card-header">
+            <div class="card-title">🎂 Arkadaşlar & Doğum Günleri</div>
+            <button class="btn btn-sm" id="openBdayModalBtn" type="button">+ Kişi Ekle</button>
+          </div>
+          <div class="card-sub">Yaklaşan doğum günleri otomatik hesaplanır. 1 hafta, 3 gün ve 1 gün önce hatırlatma ayarlayabilirsin.</div>
+          <div id="bdayTodayBanner" class="notice-box pink mt-2 hidden"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Yaklaşan Doğum Günleri</div>
+          </div>
+          <div id="bdayList"></div>
+        </div>
+
+        <div class="card">
+          <div class="cal-header">
+            <button class="icon-btn" id="bdayPrevMonth" type="button" aria-label="Önceki ay">‹</button>
+            <div class="cal-month" id="bdayCalMonth"></div>
+            <button class="icon-btn" id="bdayNextMonth" type="button" aria-label="Sonraki ay">›</button>
+          </div>
+          <div class="cal-grid" id="bdayCalGrid"></div>
+        </div>
+      </section>
+
+      <!-- MOOD VIEW -->
+      <section class="view" id="view-mood">
+        <div class="card card-soft-pink">
+          <div class="card-header">
+            <div class="card-title">😊 Günlük Ruh Halim</div>
+            <input type="date" class="input" id="moodDateInput" style="width:auto;padding:6px 10px;font-size:12px;" />
+          </div>
+          <div class="mood-grid" id="moodGrid"></div>
+          <div class="form-group">
+            <label class="form-label" for="moodNoteInput">Bugüne özel notun</label>
+            <textarea class="textarea" id="moodNoteInput" placeholder="Bugün seni mutlu eden ya da düşündüren ne oldu?"></textarea>
+          </div>
+          <button class="btn btn-block" id="saveMoodBtn" type="button">Ruh Halimi Kaydet</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📈 Ruh Hali Grafiği</div>
+            <div class="seg-tabs" style="margin:0;width:auto;">
+              <button class="seg-tab active" type="button" data-mood-range="week">Haftalık</button>
+              <button class="seg-tab" type="button" data-mood-range="month">Aylık</button>
+            </div>
+          </div>
+          <div class="chart-box" id="moodChartBox"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title mb-1">🌸 Döngü & Ruh Hali Gözlemi</div>
+          <div class="card-sub" id="moodCycleInsight">Veriler biriktikçe regl dönemin ile ruh halin arasındaki olası gözlemler burada gösterilir. (Tıbbi değerlendirme değildir.)</div>
+        </div>
+      </section>
+
+      <!-- AGENDA VIEW -->
+      <section class="view" id="view-agenda">
+        <div class="seg-tabs" id="agendaTabs">
+          <button class="seg-tab active" type="button" data-agenda-tab="tasks">Görevler</button>
+          <button class="seg-tab" type="button" data-agenda-tab="events">Randevular</button>
+          <button class="seg-tab" type="button" data-agenda-tab="calendar">Takvim</button>
+          <button class="seg-tab" type="button" data-agenda-tab="diary">Günlük</button>
+        </div>
+
+        <div id="agenda-tasks-pane">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">✅ Yapılacaklar</div>
+              <button class="btn btn-sm" id="openTaskModalBtn" type="button">+ Görev Ekle</button>
+            </div>
+            <div id="tasksList"></div>
+          </div>
+        </div>
+
+        <div id="agenda-events-pane" class="hidden">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🗓️ Randevular & Önemli Günler</div>
+              <button class="btn btn-sm" id="openEventModalBtn" type="button">+ Kayıt Ekle</button>
+            </div>
+            <div id="eventsList"></div>
+          </div>
+        </div>
+
+        <div id="agenda-calendar-pane" class="hidden">
+          <div class="card">
+            <div class="cal-header">
+              <button class="icon-btn" id="agendaPrevMonth" type="button" aria-label="Önceki ay">‹</button>
+              <div class="cal-month" id="agendaCalMonth"></div>
+              <button class="icon-btn" id="agendaNextMonth" type="button" aria-label="Sonraki ay">›</button>
+            </div>
+            <div class="cal-grid" id="agendaCalGrid"></div>
+            <div class="mt-2" id="agendaSelectedDayInfo"></div>
+          </div>
+        </div>
+
+        <div id="agenda-diary-pane" class="hidden">
+          <div class="card card-soft-cream">
+            <div class="card-header">
+              <div class="card-title">📔 Günlük Not Defteri</div>
+              <input type="date" class="input" id="diaryDateInput" style="width:auto;padding:6px 10px;font-size:12px;" />
+            </div>
+            <textarea class="textarea" id="diaryTextInput" style="min-height:150px;" placeholder="Bugün aklından geçenleri, güzel anlarını buraya yaz..."></textarea>
+            <button class="btn btn-block mt-2" id="saveDiaryBtn" type="button">Notu Kaydet</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOVE / ROMANTIC SURPRISES VIEW -->
+      <section class="view" id="view-love">
+        <div class="heart-box">
+          <div class="card-title" style="justify-content:center;font-size:18px;">Çiçeğime ❤️</div>
+          <div class="card-sub">Kalbe dokun, içinden sana özel bir mesaj çıksın ✨</div>
+          <button class="big-heart-btn" id="bigHeartBtn" type="button" aria-label="Sürpriz kalbi aç">
+            <svg viewBox="0 0 100 100" width="88" height="88">
+              <path d="M50 86 C20 64 10 46 10 31 C10 18 20 10 31 10 C39 10 46 14 50 21 C54 14 61 10 69 10 C80 10 90 18 90 31 C90 46 80 64 50 86 Z" fill="#EC6B99" stroke="#C45C84" stroke-width="2" />
+              <path d="M32 25 C27 25 23 29 23 34" stroke="rgba(255,255,255,0.65)" stroke-width="4" stroke-linecap="round" fill="none" />
+            </svg>
+          </button>
+          <div class="secret-msg" id="secretLoveMsg">Kalbe dokunduğunda aşk mesajı açılacak 💕</div>
+          <button class="btn btn-soft btn-sm mt-2" id="newLoveQuoteBtn" type="button">Yeni Söz Göster</button>
+        </div>
+
+        <div class="card card-soft-pink">
+          <div class="card-header">
+            <div class="card-title">⏳ Birlikte Geçirilen Zaman</div>
+            <button class="btn btn-soft btn-sm" id="setRelDateBtn" type="button">Tarihi Ayarla</button>
+          </div>
+          <div class="love-counter-grid">
+            <div class="lc-box"><div class="lc-num" id="lcYears">0</div><div class="lc-lbl">Yıl</div></div>
+            <div class="lc-box"><div class="lc-num" id="lcDays">0</div><div class="lc-lbl">Gün</div></div>
+            <div class="lc-box"><div class="lc-num" id="lcHours">0</div><div class="lc-lbl">Saat</div></div>
+            <div class="lc-box"><div class="lc-num" id="lcSecs">0</div><div class="lc-lbl">Saniye</div></div>
+          </div>
+          <div class="card-sub text-center" id="anniversaryCountdown">Yıldönümü geri sayımı: -</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">💌 Sürpriz Mektuplar</div>
+            <button class="btn btn-sm" id="openLetterModalBtn" type="button">+ Mektup Ekle</button>
+          </div>
+          <div id="lettersList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📷 Fotoğraf Galerimiz</div>
+            <button class="btn btn-sm" id="openPhotoModalBtn" type="button">+ Fotoğraf Ekle</button>
+          </div>
+          <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">✨ Özel Anı Defteri</div>
+            <button class="btn btn-sm" id="openMemoryModalBtn" type="button">+ Anı Ekle</button>
+          </div>
+          <div id="memoriesList"></div>
+        </div>
+      </section>
+
+      <!-- STATS VIEW -->
+      <section class="view" id="view-stats">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📊 İstatistik Özeti</div>
+            <div class="seg-tabs" style="margin:0;width:auto;">
+              <button class="seg-tab active" type="button" data-stats-range="week">Haftalık</button>
+              <button class="seg-tab" type="button" data-stats-range="month">Aylık</button>
+            </div>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-num" id="statAvgWater" style="color:var(--blue)">0 L</div>
+              <div class="kpi-lbl">Ort. günlük su</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-num" id="statVitRate" style="color:var(--mint)">%0</div>
+              <div class="kpi-lbl">Vitamin düzeni</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-num" id="statTasksDone">0</div>
+              <div class="kpi-lbl">Tamamlanan görev</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-num" id="statCycleAvg">28 g</div>
+              <div class="kpi-lbl">Ort. regl döngüsü</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title mb-1">💧 Su Tüketimi Trendi</div>
+          <div class="chart-box" id="statWaterChart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title mb-1">😊 Ruh Hali Dağılımı</div>
+          <div class="chart-box" id="statMoodChart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title mb-1">🌸 Regl Döngüsü Geçmişi</div>
+          <div id="statCycleList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title mb-1">📅 Yaklaşan Önemli Tarihler</div>
+          <div id="statUpcomingList"></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS VIEW -->
+      <section class="view" id="view-settings">
+        <div class="card">
+          <div class="card-title mb-2">🎨 Görünüm</div>
+          <div class="switch-row">
+            <div>
+              <div style="font-weight:700;font-size:14px;">Koyu Tema</div>
+              <div class="card-sub">Göz yormayan gece modu</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="darkModeSwitch" /><span class="slider-round"></span></label>
+          </div>
+          <div class="switch-row">
+            <div>
+              <div style="font-weight:700;font-size:14px;">Hareketli Çiçek & Kalpler</div>
+              <div class="card-sub">Arka plan romantik animasyonları</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="animSwitch" checked /><span class="slider-round"></span></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🔔 Akıllı Bildirim Sistemi</div>
+            <button class="btn btn-soft btn-sm" id="apkGuideBtn" type="button">APK Köprüsü</button>
+          </div>
+          <div class="switch-row">
+            <div>
+              <div style="font-weight:700;font-size:14px;">Bildirimleri Etkinleştir</div>
+              <div class="card-sub" id="notifPermStatus">İzin bekleniyor</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="notifEnabledSwitch" /><span class="slider-round"></span></label>
+          </div>
+          <div class="form-row mt-2">
+            <div class="form-group">
+              <label class="form-label" for="notifVitTime">Vitamin saati</label>
+              <input type="time" class="input" id="notifVitTime" value="09:00" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="notifWaterInterval">Su hatırlatma (saat)</label>
+              <input type="number" class="input" id="notifWaterInterval" min="1" max="8" value="2" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="quietStart">Sessiz başlangıç</label>
+              <input type="time" class="input" id="quietStart" value="23:00" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="quietEnd">Sessiz bitiş</label>
+              <input type="time" class="input" id="quietEnd" value="08:00" />
+            </div>
+          </div>
+          <div class="flex-gap">
+            <button class="btn btn-sm" id="saveNotifBtn" type="button">Bildirim Ayarlarını Kaydet</button>
+            <button class="btn btn-soft btn-sm" id="testNotifBtn" type="button">Test Bildirimi</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title mb-2">🔒 Gizlilik & Güvenlik</div>
+          <div class="card-sub mb-2">Tüm sağlık ve özel verilerin varsayılan olarak yalnızca bu cihazın yerel hafızasında saklanır. Hiçbir veri dışarı paylaşılmaz.</div>
+          <div class="switch-row">
+            <div>
+              <div style="font-weight:700;font-size:14px;">PIN Uygulama Kilidi</div>
+              <div class="card-sub" id="pinStatusLabel">Kapalı</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="pinLockSwitch" /><span class="slider-round"></span></label>
+          </div>
+          <div class="flex-gap mt-2">
+            <button class="btn btn-soft btn-sm" id="changePinBtn" type="button">PIN Değiştir</button>
+            <button class="btn btn-soft btn-sm" id="lockNowBtn" type="button">Şimdi Kilitle</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title mb-2">💾 Veri & Yedekleme</div>
+          <div class="card-sub mb-2" id="sampleDataStatus">Örnek veriler gerçek kullanıcı verilerinden ayrı işaretlidir.</div>
+          <div class="flex-gap">
+            <button class="btn btn-mint btn-sm" id="exportBackupBtn" type="button">Yedek Dışa Aktar (.json)</button>
+            <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+              Yedek Yükle
+              <input type="file" id="importBackupInput" accept="application/json,.json" style="display:none;" />
+            </label>
+          </div>
+          <div class="flex-gap mt-2">
+            <button class="btn btn-soft btn-sm" id="clearSampleBtn" type="button">Örnek Verileri Temizle</button>
+            <button class="btn btn-danger btn-sm" id="resetAllBtn" type="button">Tüm Verileri Sil</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Alt Menü">
+      <button class="nav-btn active" type="button" data-go="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Ana</span>
+      </button>
+      <button class="nav-btn" type="button" data-go="cycle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5C12 2.5 6 9 6 14a6 6 0 0 0 12 0c0-5-6-11.5-6-11.5Z"/></svg>
+        <span>Regl</span>
+      </button>
+      <button class="nav-btn" type="button" data-go="vitamins">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+        <span>Vitamin</span>
+      </button>
+      <button class="nav-btn" type="button" data-go="water">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>
+        <span>Su</span>
+      </button>
+      <button class="nav-btn" type="button" data-go="agenda">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Ajanda</span>
+      </button>
+      <button class="nav-btn" type="button" data-go="love">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+        <span>Çiçeğime</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Generic Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet" id="modalSheet">
+      <div class="modal-title">
+        <span id="modalTitle">Başlık</span>
+        <button class="icon-btn" id="modalCloseBtn" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------- CONSTANTS ---------------- */
+      const STORAGE_KEY = 'zeynep_app_state_v1';
+      const ROMANTIC_QUOTES = [
+        'Sen benim en güzel çiçeğimsin.',
+        'Bugün de gülümsemeyi unutma.',
+        'Senin gülüşün her şeyden güzel.',
+        'Kalbimdeki en sıcak mevsim sensin.',
+        'İyi ki varsın, iyi ki benimlesin çiçeğim.',
+        'Bugün kendine nazik ol, sen çok değerlisin.',
+        'Dünyanın en güzel çiçeği benim hayatımda açtı.',
+        'Her sabah uyanmak için en güzel sebebim sensin.',
+        'Gözlerindeki ışık en karanlık günü bile aydınlatır.'
+      ];
+      const SECRET_MESSAGES = [
+        'Seni her geçen gün biraz daha çok seviyorum. ❤️',
+        'Bir gülüşünle bütün yorgunluğum uçup gidiyor. 🌸',
+        'Bugün de su içmeyi ve gülümsemeyi unutma güzelim! 💧',
+        'Hayatıma kattığın huzur için teşekkür ederim. 💕',
+        'Seninle geçen her dakika bir hazine gibi. ✨',
+        'Ne olursa olsun hep senin yanındayım çiçeğim. 🌷',
+        'Dünyanın en zarif, en tatlı kadını sensin. 💌'
+      ];
+      const SYMPTOM_LIST = [
+        'Karın ağrısı', 'Bel ağrısı', 'Baş ağrısı', 'Şişkinlik',
+        'Halsizlik', 'Ruh hali değişiklikleri', 'Sivilcelenme', 'Göğüs hassasiyeti'
+      ];
+      const VITAMIN_PRESETS = [
+        { name: 'D vitamini', dose: '1000 IU', time: '09:00' },
+        { name: 'C vitamini', dose: '500 mg', time: '10:00' },
+        { name: 'B12', dose: '1 tablet', time: '09:30' },
+        { name: 'Magnezyum', dose: '200 mg', time: '21:00' },
+        { name: 'Demir', dose: '1 kapsül', time: '12:00' },
+        { name: 'Omega 3', dose: '1000 mg', time: '19:00' },
+        { name: 'Folik asit', dose: '400 mcg', time: '09:00' }
+      ];
+      const MOODS = [
+        { id: 'very_happy', emoji: '😍', label: 'Çok mutlu', score: 5 },
+        { id: 'happy', emoji: '😊', label: 'Mutlu', score: 4 },
+        { id: 'normal', emoji: '😐', label: 'Normal', score: 3 },
+        { id: 'sad', emoji: '😔', label: 'Üzgün', score: 2 },
+        { id: 'angry', emoji: '😡', label: 'Sinirli', score: 1 },
+        { id: 'tired', emoji: '😴', label: 'Yorgun', score: 2 },
+        { id: 'sensitive', emoji: '🥺', label: 'Hassas', score: 2 },
+        { id: 'anxious', emoji: '😰', label: 'Kaygılı', score: 1 }
+      ];
+      const TR_MONTHS = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+      const TR_DAYS_SHORT = ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+
+      /* ---------------- DATE HELPERS ---------------- */
+      const pad = n => String(n).padStart(2, '0');
+      function toYMD(date = new Date()) {
+        return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+      }
+      function parseYMD(str) {
+        if (!str) return null;
+        const [y, m, d] = str.split('-').map(Number);
+        return new Date(y, (m || 1) - 1, d || 1);
+      }
+      function addDays(str, days) {
+        const dt = parseYMD(str);
+        dt.setDate(dt.getDate() + days);
+        return toYMD(dt);
+      }
+      function diffDays(aStr, bStr) {
+        const a = parseYMD(aStr), b = parseYMD(bStr);
+        return Math.round((b - a) / 86400000);
+      }
+      function formatDateTR(str) {
+        const d = parseYMD(str);
+        if (!d) return '-';
+        return `${d.getDate()} ${TR_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+      }
+      function uid() {
+        return 'id_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+      }
+      function escapeHTML(s) {
+        return String(s ?? '').replace(/[&<>"']/g, ch => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
+      function getTimeGreeting() {
+        const h = new Date().getHours();
+        if (h >= 5 && h < 12) return 'Günaydın çiçeğim. ❤️';
+        if (h >= 12 && h < 18) return 'İyi günler Zeynep.';
+        if (h >= 18 && h < 23) return 'İyi akşamlar güzelim.';
+        return 'Tatlı rüyalar çiçeğim. 🌙';
+      }
+
+      /* ---------------- DEFAULT SAMPLE STATE ---------------- */
+      function buildDefaultState() {
+        const today = toYMD();
+        const p1Start = addDays(today, -48);
+        const p1End = addDays(p1Start, 4);
+        const p2Start = addDays(today, -20);
+        const p2End = addDays(p2Start, 4);
+        const nextBdayDate = new Date();
+        nextBdayDate.setDate(nextBdayDate.getDate() + 5);
+        const bday1 = `1999-${pad(nextBdayDate.getMonth() + 1)}-${pad(nextBdayDate.getDate())}`;
+
+        const waterLogs = {};
+        for (let i = 6; i >= 1; i--) {
+          const d = addDays(today, -i);
+          waterLogs[d] = [{ id: uid(), ml: 1250 + ((i * 250) % 1000), time: '14:00', isSample: true }];
+        }
+        waterLogs[today] = [
+          { id: uid(), ml: 500, time: '09:15', isSample: true },
+          { id: uid(), ml: 500, time: '12:30', isSample: true },
+          { id: uid(), ml: 500, time: '15:40', isSample: true }
+        ];
+
+        const vitTaken = {};
+        vitTaken[today] = ['v_d', 'v_c', 'v_b12'];
+
+        const moods = {};
+        moods[addDays(today, -4)] = { moodId: 'happy', note: 'Güzel bir yürüyüş yaptım.', isSample: true };
+        moods[addDays(today, -3)] = { moodId: 'tired', note: 'Biraz erken uyumam lazım.', isSample: true };
+        moods[addDays(today, -2)] = { moodId: 'very_happy', note: 'Harika bir gündü!', isSample: true };
+        moods[addDays(today, -1)] = { moodId: 'happy', note: 'Kahve keyfi.', isSample: true };
+
+        return {
+          theme: 'light',
+          animations: true,
+          pin: '',
+          pinEnabled: false,
+          notifications: {
+            enabled: false,
+            vitTime: '09:00',
+            waterInterval: 2,
+            cycleLeadDays: 2,
+            quietStart: '23:00',
+            quietEnd: '08:00'
+          },
+          relationshipStart: addDays(today, -420),
+          cycles: [
+            { id: 'c1', start: p1Start, end: p1End, note: 'Örnek döngü', isSample: true },
+            { id: 'c2', start: p2Start, end: p2End, note: 'Örnek döngü', isSample: true }
+          ],
+          symptoms: {},
+          vitamins: [
+            { id: 'v_d', name: 'D vitamini', dose: '1000 IU', time: '09:00', freq: 'Günlük', remind: true, isSample: true },
+            { id: 'v_c', name: 'C vitamini', dose: '500 mg', time: '10:00', freq: 'Günlük', remind: true, isSample: true },
+            { id: 'v_b12', name: 'B12', dose: '1 tablet', time: '09:30', freq: 'Günlük', remind: true, isSample: true },
+            { id: 'v_mg', name: 'Magnezyum', dose: '200 mg', time: '21:00', freq: 'Günlük', remind: true, isSample: true }
+          ],
+          vitaminTaken: vitTaken,
+          waterGoal: 2000,
+          waterLogs: waterLogs,
+          birthdays: [
+            { id: 'b1', firstName: 'Elif', lastName: 'Yılmaz', dob: bday1, photo: '', notes: 'En sevdiği pasta çilekli', closeness: 'En yakın', r7: true, r3: true, r1: true, r0: true, isSample: true },
+            { id: 'b2', firstName: 'Ayşe', lastName: 'Kaya', dob: '1998-06-14', photo: '', notes: 'Çiçek sever', closeness: 'Yakın arkadaş', r7: true, r3: true, r1: true, r0: true, isSample: true }
+          ],
+          moods: moods,
+          tasks: [
+            { id: 't1', title: 'Akşam yürüyüşü (30 dk)', date: today, repeat: 'Günlük', done: false, isSample: true },
+            { id: 't2', title: 'Cilt bakım rutini', date: today, repeat: 'Günlük', done: true, isSample: true }
+          ],
+          events: [
+            { id: 'e1', title: 'Kahve buluşması', date: addDays(today, 2), time: '15:00', type: 'Randevu', note: 'Elif ile buluşma', isSample: true },
+            { id: 'e2', title: 'Yıldönümü hazırlığı', date: addDays(today, 14), time: '18:00', type: 'Önemli gün', note: '', isSample: true }
+          ],
+          diary: {
+            [today]: 'Bugün kendime biraz daha fazla zaman ayırmaya karar verdim. 🌸'
+          },
+          letters: [
+            {
+              id: 'l1',
+              title: 'Sana İlk Notum 💌',
+              date: today,
+              body: 'Canım Zeynep,\nBu uygulama her gün kendini özel hissetmen, sağlığına özen göstermen ve yüzündeki o güzel gülümsemeyi hep koruman için hazırlandı. Seni çok seviyorum çiçeğim. ❤️',
+              isSample: true
+            },
+            {
+              id: 'l2',
+              title: 'Zor Bir Gün Geçirirsen Aç 🌷',
+              date: today,
+              body: 'Her zaman güçlü olmak zorunda değilsin güzelim. Biraz dinlen, derin bir nefes al, bir bardak su iç ve unutma: ne olursa olsun hep senin yanındayım.',
+              isSample: true
+            }
+          ],
+          gallery: [],
+          memories: [
+            { id: 'm1', title: 'İlk Kahvemiz ☕', date: addDays(today, -400), note: 'Zamanın nasıl geçtiğini anlamamıştık, o gün gülüşün aklıma kazındı.', isSample: true }
+          ]
+        };
+      }
+
+      /* ---------------- STORAGE ---------------- */
+      let state = loadState();
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return buildDefaultState();
+          const parsed = JSON.parse(raw);
+          return Object.assign(buildDefaultState(), parsed);
+        } catch (e) {
+          return buildDefaultState();
+        }
+      }
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          showToast('Hafıza dolu olabilir; küçük boyutlu fotoğraf veya yedek kullan.');
+        }
+      }
+
+      /* ---------------- ANDROID WEBVIEW BRIDGE ---------------- */
+      window.ZeynepNativeBridge = {
+        scheduleAll: function () {
+          const payload = JSON.stringify({
+            notifications: state.notifications,
+            vitamins: state.vitamins,
+            birthdays: state.birthdays,
+            nextCycle: predictCycle().nextStart
+          });
+          if (window.AndroidBridge && typeof window.AndroidBridge.scheduleNotifications === 'function') {
+            window.AndroidBridge.scheduleNotifications(payload);
+            return true;
+          }
+          return false;
+        },
+        notifyNow: function (title, body) {
+          if (window.AndroidBridge && typeof window.AndroidBridge.showNotification === 'function') {
+            window.AndroidBridge.showNotification(title, body);
+            return true;
+          }
+          if (!state.notifications.enabled) return false;
+          if (isQuietHourNow()) return false;
+          if ('Notification' in window && Notification.permission === 'granted') {
+            try { new Notification(title, { body }); return true; } catch (e) {}
+          }
+          return false;
+        }
+      };
+
+      function isQuietHourNow() {
+        const { quietStart, quietEnd } = state.notifications;
+        if (!quietStart || !quietEnd) return false;
+        const now = new Date();
+        const cur = now.getHours() * 60 + now.getMinutes();
+        const [sh, sm] = quietStart.split(':').map(Number);
+        const [eh, em] = quietEnd.split(':').map(Number);
+        const start = sh * 60 + sm, end = eh * 60 + em;
+        if (start > end) return cur >= start || cur <= end;
+        return cur >= start && cur <= end;
+      }
+
+      /* ---------------- NAVIGATION & BACK BUTTON ---------------- */
+      let currentView = 'home';
+      let viewHistory = ['home'];
+      const VIEW_TITLES = {
+        home: ['Zeynep', 'Kişisel Yaşam ve Sağlık Asistanı'],
+        cycle: ['Regl Takibi', 'Döngü ve belirti günlüğü'],
+        vitamins: ['Vitaminler', 'Günlük takviye hatırlatıcı'],
+        water: ['Su Tüketimi', 'Günlük hidrasyon hedefin'],
+        birthdays: ['Doğum Günleri', 'Arkadaşlar ve özel günler'],
+        mood: ['Ruh Halim', 'Günlük duygular ve gözlemler'],
+        agenda: ['Ajanda', 'Görevler, randevular ve günlük'],
+        love: ['Çiçeğime ❤️', 'Romantik sürprizler ve anılar'],
+        stats: ['İstatistikler', 'Haftalık ve aylık özet'],
+        settings: ['Ayarlar', 'Tema, bildirim ve gizlilik']
+      };
+
+      function navigateTo(viewId, push = true) {
+        if (!VIEW_TITLES[viewId]) return;
+        currentView = viewId;
+        document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + viewId));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.go === viewId));
+        document.getElementById('topbarTitle').textContent = VIEW_TITLES[viewId][0];
+        document.getElementById('topbarSubtitle').textContent = VIEW_TITLES[viewId][1];
+        if (push && viewHistory[viewHistory.length - 1] !== viewId) {
+          viewHistory.push(viewId);
+          try { history.pushState({ view: viewId }, '', '#' + viewId); } catch (e) {}
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        renderView(viewId);
+      }
+
+      window.addEventListener('popstate', () => {
+        if (document.getElementById('modalBackdrop').classList.contains('active')) {
+          closeModal();
+          return;
+        }
+        if (viewHistory.length > 1) {
+          viewHistory.pop();
+          navigateTo(viewHistory[viewHistory.length - 1], false);
+        } else {
+          navigateTo('home', false);
+        }
+      });
+      // Hook for Android WebView onBackPressed
+      window.ZeynepHandleBack = function () {
+        if (document.getElementById('modalBackdrop').classList.contains('active')) {
+          closeModal();
+          return true;
+        }
+        if (viewHistory.length > 1) {
+          viewHistory.pop();
+          navigateTo(viewHistory[viewHistory.length - 1], false);
+          return true;
+        }
+        return false;
+      };
+
+      /* ---------------- UI EFFECTS ---------------- */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function burstFX(emojis = ['❤️','🌸','✨','💕'], count = 16, originX = window.innerWidth / 2, originY = window.innerHeight / 2) {
+        const layer = document.getElementById('fxLayer');
+        for (let i = 0; i < count; i++) {
+          const span = document.createElement('span');
+          span.className = 'fx-piece';
+          span.textContent = emojis[i % emojis.length];
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+          const dist = 70 + Math.random() * 140;
+          span.style.left = originX + 'px';
+          span.style.top = originY + 'px';
+          span.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+          span.style.setProperty('--dy', Math.sin(angle) * dist - 40 + 'px');
+          span.style.setProperty('--rot', (Math.random() * 360 - 180) + 'deg');
+          layer.appendChild(span);
+          setTimeout(() => span.remove(), 1400);
+        }
+      }
+
+      function renderAmbient() {
+        const layer = document.getElementById('ambientLayer');
+        layer.innerHTML = '';
+        if (!state.animations) return;
+        const icons = ['🌸', '💗', '🌷', '✨', '🤍'];
+        for (let i = 0; i < 12; i++) {
+          const el = document.createElement('div');
+          el.className = 'ambient-float';
+          el.textContent = icons[i % icons.length];
+          el.style.left = Math.random() * 96 + '%';
+          el.style.fontSize = (13 + Math.random() * 12) + 'px';
+          el.style.animationDuration = (11 + Math.random() * 12) + 's';
+          el.style.animationDelay = (-Math.random() * 16) + 's';
+          layer.appendChild(el);
+        }
+      }
+
+      function applyTheme() {
+        document.body.classList.toggle('dark', state.theme === 'dark');
+        document.getElementById('themeToggleBtn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+        const sw = document.getElementById('darkModeSwitch');
+        if (sw) sw.checked = state.theme === 'dark';
+      }
+
+      /* ---------------- MODAL ---------------- */
+      function openModal(title, htmlContent) {
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalBody').innerHTML = htmlContent;
+        document.getElementById('modalBackdrop').classList.add('active');
+      }
+      function closeModal() {
+        document.getElementById('modalBackdrop').classList.remove('active');
+      }
+
+      /* ---------------- PIN LOCK ---------------- */
+      let pinBuffer = '';
+      let pinMode = 'unlock'; // unlock | set
+      function renderPinPad() {
+        const pad = document.getElementById('pinPad');
+        pad.innerHTML = '';
+        const keys = ['1','2','3','4','5','6','7','8','9','C','0','⌫'];
+        keys.forEach(k => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'pin-key';
+          b.textContent = k;
+          b.addEventListener('click', () => handlePinKey(k));
+          pad.appendChild(b);
+        });
+      }
+      function updatePinDots() {
+        document.querySelectorAll('#pinDots .pin-dot').forEach((d, i) => d.classList.toggle('filled', i < pinBuffer.length));
+      }
+      function showPinOverlay(mode = 'unlock') {
+        pinMode = mode;
+        pinBuffer = '';
+        updatePinDots();
+        document.getElementById('pinPromptText').textContent = mode === 'set'
+          ? 'Yeni 4 haneli PIN kodunu belirle'
+          : 'Devam etmek için 4 haneli PIN kodunu gir';
+        const bioBtn = document.getElementById('bioUnlockBtn');
+        const hasBio = !!(window.AndroidBridge && typeof window.AndroidBridge.requestBiometric === 'function');
+        bioBtn.classList.toggle('hidden', mode !== 'unlock' || !hasBio);
+        document.getElementById('pinOverlay').classList.add('active');
+      }
+      function handlePinKey(k) {
+        if (k === 'C') pinBuffer = '';
+        else if (k === '⌫') pinBuffer = pinBuffer.slice(0, -1);
+        else if (pinBuffer.length < 4) pinBuffer += k;
+        updatePinDots();
+        if (pinBuffer.length === 4) {
+          setTimeout(() => {
+            if (pinMode === 'set') {
+              state.pin = pinBuffer;
+              state.pinEnabled = true;
+              saveState();
+              document.getElementById('pinOverlay').classList.remove('active');
+              showToast('PIN kilidi kaydedildi 🔒');
+              renderSettings();
+            } else {
+              if (pinBuffer === state.pin) {
+                document.getElementById('pinOverlay').classList.remove('active');
+                showToast('Hoş geldin Zeynep 🌸');
+              } else {
+                pinBuffer = '';
+                updatePinDots();
+                showToast('Hatalı PIN, tekrar dene.');
+              }
+            }
+          }, 120);
+        }
+      }
+
+      /* ---------------- CYCLE LOGIC ---------------- */
+      let cycleCalCursor = new Date();
+      let selectedSymptomDate = toYMD();
+
+      function predictCycle() {
+        const sorted = [...state.cycles].sort((a, b) => a.start.localeCompare(b.start));
+        if (!sorted.length) {
+          return { avgCycle: 28, avgPeriod: 5, nextStart: null, daysLeft: null, delay: 0, irregular: false, lengths: [] };
+        }
+        const lengths = [];
+        for (let i = 1; i < sorted.length; i++) {
+          const diff = diffDays(sorted[i - 1].start, sorted[i].start);
+          if (diff >= 15 && diff <= 65) lengths.push(diff);
+        }
+        const avgCycle = lengths.length ? Math.round(lengths.reduce((a, b) => a + b, 0) / lengths.length) : 28;
+        const pLens = sorted.map(c => c.end ? Math.max(1, diffDays(c.start, c.end) + 1) : 5);
+        const avgPeriod = Math.round(pLens.reduce((a, b) => a + b, 0) / pLens.length);
+        const last = sorted[sorted.length - 1];
+        const nextStart = addDays(last.start, avgCycle);
+        const today = toYMD();
+        const daysLeft = diffDays(today, nextStart);
+        const delay = daysLeft < 0 ? Math.abs(daysLeft) : 0;
+        let irregular = false;
+        if (lengths.length >= 2) {
+          const min = Math.min(...lengths), max = Math.max(...lengths);
+          if (max - min > 7 || lengths.some(l => l < 21 || l > 35)) irregular = true;
+        }
+        return { avgCycle, avgPeriod, nextStart, daysLeft, delay, irregular, lengths, last };
+      }
+
+      function isDateInCycle(ymd) {
+        return state.cycles.some(c => {
+          const end = c.end || addDays(c.start, 4);
+          return ymd >= c.start && ymd <= end;
+        });
+      }
+
+      function renderCycle() {
+        const info = predictCycle();
+        const today = toYMD();
+        const activeNow = isDateInCycle(today);
+        const badge = document.getElementById('cycleStatusBadge');
+        const daysEl = document.getElementById('cycleDaysLeft');
+        const labelEl = document.getElementById('cycleDaysLabel');
+
+        if (activeNow) {
+          badge.textContent = 'Regl Döneminde';
+          badge.className = 'badge badge-pink';
+          daysEl.textContent = 'Aktif';
+          labelEl.textContent = 'Bugün regl dönemi';
+        } else if (info.daysLeft === null) {
+          badge.textContent = 'Kayıt Bekleniyor';
+          daysEl.textContent = '-';
+          labelEl.textContent = 'Regle kalan gün';
+        } else if (info.delay > 0) {
+          badge.textContent = `${info.delay} gün gecikme`;
+          badge.className = 'badge badge-danger';
+          daysEl.textContent = `+${info.delay}`;
+          labelEl.textContent = 'Tahmini gecikme (gün)';
+        } else {
+          badge.textContent = 'Takip Ediliyor';
+          badge.className = 'badge badge-mint';
+          daysEl.textContent = info.daysLeft;
+          labelEl.textContent = 'Regle kalan gün';
+        }
+
+        document.getElementById('cycleAvgLen').textContent = info.avgCycle;
+        document.getElementById('cycleNextPredText').textContent = info.nextStart
+          ? `Tahmini sonraki regl: ${formatDateTR(info.nextStart)} (kesin değildir)`
+          : 'Tahmini hesap için ilk regl tarihini ekle.';
+        document.getElementById('cycleIrregularityText').textContent = info.lengths.length < 2
+          ? 'Döngü düzeni: En az 3 kayıtla düzensizlik analizi görünür.'
+          : info.irregular
+            ? 'Döngü düzeni: Döngü sürelerinde değişkenlik gözlemlendi.'
+            : 'Döngü düzeni: Düzenli görünüyor.';
+        document.getElementById('cycleReminderBtn').textContent = `Hatırlatma: ${state.notifications.cycleLeadDays} gün önce`;
+
+        // Calendar
+        const y = cycleCalCursor.getFullYear(), m = cycleCalCursor.getMonth();
+        document.getElementById('cycleCalMonth').textContent = `${TR_MONTHS[m]} ${y}`;
+        const grid = document.getElementById('cycleCalGrid');
+        grid.innerHTML = TR_DAYS_SHORT.map(d => `<div class="cal-dow">${d}</div>`).join('');
+        const firstDay = (new Date(y, m, 1).getDay() + 6) % 7;
+        const totalDays = new Date(y, m + 1, 0).getDate();
+        for (let i = 0; i < firstDay; i++) grid.innerHTML += `<div class="cal-day empty"></div>`;
+
+        const predEnd = info.nextStart ? addDays(info.nextStart, info.avgPeriod - 1) : null;
+        for (let d = 1; d <= totalDays; d++) {
+          const ymd = `${y}-${pad(m + 1)}-${pad(d)}`;
+          const cls = ['cal-day'];
+          if (ymd === today) cls.push('today');
+          if (ymd === selectedSymptomDate) cls.push('selected');
+          if (isDateInCycle(ymd)) cls.push('period');
+          else if (info.nextStart && ymd >= info.nextStart && ymd <= predEnd) cls.push('predicted');
+          const hasSym = !!state.symptoms[ymd];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = cls.join(' ');
+          btn.innerHTML = `<span>${d}</span>${hasSym ? '<div class="cal-dots"><span class="cal-dot" style="background:var(--lila-deep)"></span></div>' : ''}`;
+          btn.addEventListener('click', () => {
+            selectedSymptomDate = ymd;
+            document.getElementById('symptomDateInput').value = ymd;
+            loadSymptomForm(ymd);
+            renderCycle();
+          });
+          grid.appendChild(btn);
+        }
+
+        // Symptoms chips
+        document.getElementById('symptomDateInput').value = selectedSymptomDate;
+        loadSymptomForm(selectedSymptomDate);
+
+        // History list
+        const hist = document.getElementById('cycleHistoryList');
+        const sortedDesc = [...state.cycles].sort((a, b) => b.start.localeCompare(a.start));
+        if (!sortedDesc.length) {
+          hist.innerHTML = '<div class="empty-state">Henüz regl kaydı eklenmedi.</div>';
+        } else {
+          hist.innerHTML = '';
+          sortedDesc.forEach(c => {
+            const dur = c.end ? diffDays(c.start, c.end) + 1 : '-';
+            const div = document.createElement('div');
+            div.className = 'list-item';
+            div.innerHTML = `
+              <div class="list-item-main">
+                <div class="list-item-title">${formatDateTR(c.start)} – ${c.end ? formatDateTR(c.end) : 'Devam ediyor'} ${c.isSample ? '<span class="badge badge-amber">Örnek</span>' : ''}</div>
+                <div class="list-item-meta">Süre: ${dur} gün ${c.note ? '• ' + escapeHTML(c.note) : ''}</div>
+              </div>
+              <div class="list-actions">
+                <button class="icon-btn" type="button" title="Düzenle" data-edit-cycle="${c.id}">✏️</button>
+                <button class="icon-btn" type="button" title="Sil" data-del-cycle="${c.id}">🗑️</button>
+              </div>
+            `;
+            hist.appendChild(div);
+          });
+          hist.querySelectorAll('[data-edit-cycle]').forEach(b => b.addEventListener('click', () => openCycleModal(b.dataset.editCycle)));
+          hist.querySelectorAll('[data-del-cycle]').forEach(b => b.addEventListener('click', () => {
+            state.cycles = state.cycles.filter(x => x.id !== b.dataset.delCycle);
+            saveState(); renderCycle(); renderHome(); showToast('Regl kaydı silindi.');
+          }));
+        }
+      }
+
+      function loadSymptomForm(ymd) {
+        const rec = state.symptoms[ymd] || { items: [], pain: 0, flow: '' };
+        const wrap = document.getElementById('symptomChips');
+        wrap.innerHTML = '';
+        SYMPTOM_LIST.forEach(s => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip' + (rec.items.includes(s) ? ' active' : '');
+          btn.textContent = s;
+          btn.addEventListener('click', () => btn.classList.toggle('active'));
+          wrap.appendChild(btn);
+        });
+        document.getElementById('painSlider').value = rec.pain || 0;
+        document.getElementById('painValLabel').textContent = rec.pain || 0;
+        document.getElementById('bleedFlowSelect').value = rec.flow || '';
+      }
+
+      function openCycleModal(editId = null) {
+        const existing = editId ? state.cycles.find(c => c.id === editId) : null;
+        openModal(existing ? 'Regl Kaydını Düzenle' : 'Yeni Regl Kaydı', `
+          <div class="form-group">
+            <label class="form-label">Başlangıç tarihi</label>
+            <input type="date" class="input" id="mCycleStart" value="${existing ? existing.start : toYMD()}" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Bitiş tarihi (isteğe bağlı)</label>
+            <input type="date" class="input" id="mCycleEnd" value="${existing && existing.end ? existing.end : ''}" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Not</label>
+            <input type="text" class="input" id="mCycleNote" value="${existing ? escapeHTML(existing.note || '') : ''}" placeholder="Örn: Hafif baş ağrısı vardı" />
+          </div>
+          <button class="btn btn-block" type="button" id="mCycleSaveBtn">Kaydet</button>
+        `);
+        document.getElementById('mCycleSaveBtn').addEventListener('click', () => {
+          const start = document.getElementById('mCycleStart').value;
+          const end = document.getElementById('mCycleEnd').value;
+          const note = document.getElementById('mCycleNote').value.trim();
+          if (!start) return showToast('Başlangıç tarihini seçmelisin.');
+          if (end && end < start) return showToast('Bitiş tarihi başlangıçtan önce olamaz.');
+          if (existing) {
+            existing.start = start; existing.end = end; existing.note = note; existing.isSample = false;
+          } else {
+            state.cycles.push({ id: uid(), start, end, note, isSample: false });
+          }
+          saveState(); closeModal(); renderCycle(); renderHome();
+          window.ZeynepNativeBridge.scheduleAll();
+          showToast('Regl kaydı kaydedildi 🌸');
+        });
+      }
+
+      /* ---------------- VITAMINS LOGIC ---------------- */
+      function getTodayTakenVits() {
+        const today = toYMD();
+        if (!Array.isArray(state.vitaminTaken[today])) state.vitaminTaken[today] = [];
+        return state.vitaminTaken[today];
+      }
+
+      function renderVitamins() {
+        const today = toYMD();
+        const taken = getTodayTakenVits();
+        const activeIds = state.vitamins.map(v => v.id);
+        const doneCount = taken.filter(id => activeIds.includes(id)).length;
+        const total = state.vitamins.length;
+        const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+        document.getElementById('vitPercentBadge').textContent = `%${pct}`;
+        document.getElementById('vitSummaryText').textContent = `Bugünkü vitaminlerin: ${doneCount}/${total} tamamlandı.`;
+        document.getElementById('vitMainBar').style.width = `${pct}%`;
+        document.getElementById('vitDateLabel').textContent = formatDateTR(today);
+
+        const presets = document.getElementById('vitPresetChips');
+        presets.innerHTML = '';
+        VITAMIN_PRESETS.forEach(p => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'chip';
+          b.textContent = `+ ${p.name}`;
+          b.addEventListener('click', () => {
+            if (state.vitamins.some(v => v.name.toLowerCase() === p.name.toLowerCase())) {
+              showToast(`${p.name} zaten listende var.`);
+              return;
+            }
+            state.vitamins.push({ id: uid(), name: p.name, dose: p.dose, time: p.time, freq: 'Günlük', remind: true, isSample: false });
+            saveState(); renderVitamins(); renderHome();
+            showToast(`${p.name} eklendi 💊`);
+          });
+          presets.appendChild(b);
+        });
+
+        const list = document.getElementById('vitList');
+        if (!state.vitamins.length) {
+          list.innerHTML = '<div class="empty-state">Henüz vitamin eklenmedi. Yukarıdan hızlıca ekleyebilirsin.</div>';
+          return;
+        }
+        list.innerHTML = '';
+        state.vitamins.forEach(v => {
+          const isDone = taken.includes(v.id);
+          const item = document.createElement('div');
+          item.className = 'list-item';
+          item.innerHTML = `
+            <button class="check-btn ${isDone ? 'checked' : ''}" type="button" data-toggle-vit="${v.id}" aria-label="Alındı işaretle">✓</button>
+            <div class="list-item-main">
+              <div class="list-item-title ${isDone ? 'done' : ''}">${escapeHTML(v.name)} ${v.isSample ? '<span class="badge badge-amber">Örnek</span>' : ''}</div>
+              <div class="list-item-meta">${escapeHTML(v.dose)} • ${escapeHTML(v.time)} • ${escapeHTML(v.freq)} ${v.remind ? '• 🔔' : ''}</div>
+            </div>
+            <div class="list-actions">
+              <button class="icon-btn" type="button" data-edit-vit="${v.id}">✏️</button>
+              <button class="icon-btn" type="button" data-del-vit="${v.id}">🗑️</button>
+            </div>
+          `;
+          list.appendChild(item);
+        });
+        list.querySelectorAll('[data-toggle-vit]').forEach(btn => btn.addEventListener('click', (e) => {
+          const id = btn.dataset.toggleVit;
+          const arr = getTodayTakenVits();
+          const idx = arr.indexOf(id);
+          if (idx >= 0) {
+            arr.splice(idx, 1);
+          } else {
+            arr.push(id);
+            const r = e.target.getBoundingClientRect();
+            burstFX(['✅', '💚', '✨', '🌸'], 12, r.left + r.width / 2, r.top + r.height / 2);
+            showToast('Harikasın, vitaminini aldın! 💚');
+          }
+          state.vitaminTaken[toYMD()] = arr;
+          saveState(); renderVitamins(); renderHome();
+        }));
+        list.querySelectorAll('[data-edit-vit]').forEach(b => b.addEventListener('click', () => openVitModal(b.dataset.editVit)));
+        list.querySelectorAll('[data-del-vit]').forEach(b => b.addEventListener('click', () => {
+          state.vitamins = state.vitamins.filter(v => v.id !== b.dataset.delVit);
+          saveState(); renderVitamins(); renderHome(); showToast('Vitamin silindi.');
+        }));
+      }
+
+      function openVitModal(editId = null) {
+        const v = editId ? state.vitamins.find(x => x.id === editId) : null;
+        openModal(v ? 'Vitamini Düzenle' : 'Vitamin / Takviye Ekle', `
+          <div class="form-group"><label class="form-label">İsim</label><input class="input" id="mVitName" value="${v ? escapeHTML(v.name) : ''}" placeholder="Örn: D vitamini" /></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Doz</label><input class="input" id="mVitDose" value="${v ? escapeHTML(v.dose) : '1 tablet'}" /></div>
+            <div class="form-group"><label class="form-label">Saat</label><input type="time" class="input" id="mVitTime" value="${v ? v.time : '09:00'}" /></div>
+          </div>
+          <div class="form-group"><label class="form-label">Sıklık</label>
+            <select class="select" id="mVitFreq">
+              <option ${v && v.freq === 'Günlük' ? 'selected' : ''}>Günlük</option>
+              <option ${v && v.freq === 'Haftalık' ? 'selected' : ''}>Haftalık</option>
+            </select>
+          </div>
+          <div class="switch-row mb-2">
+            <span style="font-size:13px;font-weight:600;">Hatırlatma bildirimi</span>
+            <label class="switch"><input type="checkbox" id="mVitRemind" ${!v || v.remind ? 'checked' : ''} /><span class="slider-round"></span></label>
+          </div>
+          <button class="btn btn-lila btn-block" id="mVitSaveBtn" type="button">Kaydet</button>
+        `);
+        document.getElementById('mVitSaveBtn').addEventListener('click', () => {
+          const name = document.getElementById('mVitName').value.trim();
+          const dose = document.getElementById('mVitDose').value.trim() || '1 adet';
+          const time = document.getElementById('mVitTime').value || '09:00';
+          const freq = document.getElementById('mVitFreq').value;
+          const remind = document.getElementById('mVitRemind').checked;
+          if (!name) return showToast('Vitamin adını yazmalısın.');
+          if (v) { Object.assign(v, { name, dose, time, freq, remind, isSample: false }); }
+          else { state.vitamins.push({ id: uid(), name, dose, time, freq, remind, isSample: false }); }
+          saveState(); closeModal(); renderVitamins(); renderHome();
+          window.ZeynepNativeBridge.scheduleAll();
+          showToast('Vitamin kaydedildi 💊');
+        });
+      }
+
+      /* ---------------- WATER LOGIC ---------------- */
+      let waterChartRange = 'week';
+      function getWaterTotal(ymd) {
+        return (state.waterLogs[ymd] || []).reduce((sum, l) => sum + (Number(l.ml) || 0), 0);
+      }
+      function formatLiters(ml) {
+        return (ml / 1000).toLocaleString('tr-TR', { maximumFractionDigits: 2 });
+      }
+      function addWater(ml) {
+        ml = Math.round(Number(ml));
+        if (!ml || ml <= 0 || ml > 5000) return showToast('Geçerli bir miktar gir (1–5000 ml).');
+        const today = toYMD();
+        if (!Array.isArray(state.waterLogs[today])) state.waterLogs[today] = [];
+        const prev = getWaterTotal(today);
+        const now = new Date();
+        state.waterLogs[today].push({ id: uid(), ml, time: `${pad(now.getHours())}:${pad(now.getMinutes())}`, isSample: false });
+        saveState();
+        const after = getWaterTotal(today);
+        renderWater(); renderHome();
+        if (prev < state.waterGoal && after >= state.waterGoal) {
+          burstFX(['💧', '🎉', '✨', '🌸'], 22);
+          showToast('Harikasın çiçeğim, bugün su hedefini tamamladın! 💧');
+        } else {
+          showToast(`+${ml} ml eklendi 💧`);
+        }
+      }
+
+      function renderWater() {
+        const today = toYMD();
+        const total = getWaterTotal(today);
+        const goal = state.waterGoal || 2000;
+        const pct = Math.min(100, Math.round((total / goal) * 100));
+        const rem = Math.max(0, goal - total);
+
+        document.getElementById('waterMainValue').textContent = `${formatLiters(total)} / ${formatLiters(goal)} L`;
+        document.getElementById('waterMlValue').textContent = `${total} ml içildi`;
+        document.getElementById('waterRemainText').textContent = rem > 0 ? `Hedefine ${rem} ml kaldı!` : 'Günlük hedefin tamamlandı! 🎉';
+        document.getElementById('waterBar').style.width = pct + '%';
+        document.getElementById('waterDoneBanner').classList.toggle('hidden', total < goal);
+
+        // Animate bottle
+        const maxH = 152;
+        const h = Math.round((pct / 100) * maxH);
+        const y = 184 - h;
+        document.getElementById('waterRect').setAttribute('y', y);
+        document.getElementById('waterRect').setAttribute('height', h);
+        document.getElementById('waterTopWave').setAttribute('cy', y);
+        document.getElementById('waterBottlePct').textContent = `%${pct}`;
+
+        // Chart
+        renderBarChart('waterChartBox', getWaterSeries(waterChartRange), '#5DA9E9', goal);
+
+        // Logs
+        const logs = state.waterLogs[today] || [];
+        const wrap = document.getElementById('waterLogsList');
+        if (!logs.length) {
+          wrap.innerHTML = '<div class="empty-state">Bugün henüz su kaydı yok. Hadi bir bardak iç! 💧</div>';
+        } else {
+          wrap.innerHTML = '';
+          [...logs].reverse().forEach(l => {
+            const div = document.createElement('div');
+            div.className = 'list-item';
+            div.innerHTML = `
+              <div class="list-item-main">
+                <div class="list-item-title">💧 ${l.ml} ml ${l.isSample ? '<span class="badge badge-amber">Örnek</span>' : ''}</div>
+                <div class="list-item-meta">Saat: ${l.time}</div>
+              </div>
+              <button class="icon-btn" type="button" data-del-water="${l.id}">🗑️</button>
+            `;
+            wrap.appendChild(div);
+          });
+          wrap.querySelectorAll('[data-del-water]').forEach(b => b.addEventListener('click', () => {
+            state.waterLogs[today] = state.waterLogs[today].filter(x => x.id !== b.dataset.delWater);
+            saveState(); renderWater(); renderHome(); showToast('Su kaydı silindi.');
+          }));
+        }
+      }
+
+      function getWaterSeries(range) {
+        const count = range === 'month' ? 14 : 7;
+        const today = toYMD();
+        const arr = [];
+        for (let i = count - 1; i >= 0; i--) {
+          const d = addDays(today, -i);
+          const dt = parseYMD(d);
+          arr.push({ label: range === 'month' ? `${dt.getDate()}` : TR_DAYS_SHORT[(dt.getDay() + 6) % 7], value: getWaterTotal(d) });
+        }
+        return arr;
+      }
+
+      function renderBarChart(containerId, data, color, goalLine = 0) {
+        const box = document.getElementById(containerId);
+        if (!box) return;
+        const W = 340, H = 148, padL = 10, padR = 10, padT = 16, padB = 26;
+        const maxVal = Math.max(goalLine || 0, ...data.map(d => d.value), 100);
+        const bw = (W - padL - padR) / data.length;
+        let bars = '';
+        data.forEach((d, i) => {
+          const bh = Math.round(((H - padT - padB) * d.value) / maxVal);
+          const x = padL + i * bw + bw * 0.18;
+          const w = bw * 0.64;
+          const y = H - padB - bh;
+          bars += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(2, bh)}" rx="5" fill="${color}" opacity="0.88" />`;
+          bars += `<text x="${(x + w / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.72">${escapeHTML(d.label)}</text>`;
+        });
+        let gLine = '';
+        if (goalLine > 0) {
+          const gy = H - padB - ((H - padT - padB) * goalLine) / maxVal;
+          gLine = `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W - padR}" y2="${gy.toFixed(1)}" stroke="${color}" stroke-dasharray="4 3" stroke-width="1.2" opacity="0.6" />`;
+        }
+        box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${gLine}${bars}</svg>`;
+      }
+
+      /* ---------------- BIRTHDAYS LOGIC ---------------- */
+      let bdayCalCursor = new Date();
+      function getBirthdayInfo(dobStr) {
+        const dob = parseYMD(dobStr);
+        if (!dob) return { daysLeft: 999, ageNow: 0, turningAge: 0, nextYMD: '' };
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        let next = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
+        if (next < today) next = new Date(now.getFullYear() + 1, dob.getMonth(), dob.getDate());
+        const daysLeft = Math.round((next - today) / 86400000);
+        const turningAge = next.getFullYear() - dob.getFullYear();
+        return { daysLeft, turningAge, ageNow: turningAge - (daysLeft === 0 ? 0 : 1), nextYMD: toYMD(next), month: dob.getMonth(), day: dob.getDate() };
+      }
+
+      function renderBirthdays() {
+        const sorted = state.birthdays
+          .map(b => ({ b, info: getBirthdayInfo(b.dob) }))
+          .sort((a, b) => a.info.daysLeft - b.info.daysLeft);
+
+        const todayHit = sorted.filter(x => x.info.daysLeft === 0);
+        const banner = document.getElementById('bdayTodayBanner');
+        if (todayHit.length) {
+          banner.classList.remove('hidden');
+          banner.innerHTML = `🎉 <strong>Bugün ${escapeHTML(todayHit.map(x => x.b.firstName).join(', '))} için doğum günü!</strong> <button class="btn btn-sm mt-1" type="button" id="bdayConfettiBtn">Konfeti Patlat 🎊</button>`;
+          document.getElementById('bdayConfettiBtn').addEventListener('click', () => burstFX(['🎉','🎊','🎂','🎈','✨'], 28));
+        } else {
+          banner.classList.add('hidden');
+        }
+
+        const list = document.getElementById('bdayList');
+        if (!sorted.length) {
+          list.innerHTML = '<div class="empty-state">Henüz kişi eklenmedi.</div>';
+        } else {
+          list.innerHTML = '';
+          sorted.forEach(({ b, info }) => {
+            const avatar = b.photo
+              ? `<img class="avatar" src="${b.photo}" alt="${escapeHTML(b.firstName)}" />`
+              : `<div class="avatar">${escapeHTML((b.firstName || '?')[0].toUpperCase())}</div>`;
+            const div = document.createElement('div');
+            div.className = 'list-item';
+            div.innerHTML = `
+              ${avatar}
+              <div class="list-item-main">
+                <div class="list-item-title">${escapeHTML(b.firstName)} ${escapeHTML(b.lastName || '')} ${b.isSample ? '<span class="badge badge-amber">Örnek</span>' : ''}</div>
+                <div class="list-item-meta">${formatDateTR(b.dob)} • ${info.turningAge} yaşına giriyor • ${escapeHTML(b.closeness || '')}</div>
+                <div class="list-item-meta" style="color:var(--pink-deep);font-weight:700;">${info.daysLeft === 0 ? '🎉 Bugün doğum günü!' : info.daysLeft + ' gün kaldı'}</div>
+              </div>
+              <div class="list-actions">
+                <button class="icon-btn" type="button" data-edit-bday="${b.id}">✏️</button>
+                <button class="icon-btn" type="button" data-del-bday="${b.id}">🗑️</button>
+              </div>
+            `;
+            list.appendChild(div);
+          });
+          list.querySelectorAll('[data-edit-bday]').forEach(btn => btn.addEventListener('click', () => openBdayModal(btn.dataset.editBday)));
+          list.querySelectorAll('[data-del-bday]').forEach(btn => btn.addEventListener('click', () => {
+            state.birthdays = state.birthdays.filter(x => x.id !== btn.dataset.delBday);
+            saveState(); renderBirthdays(); renderHome(); showToast('Kişi silindi.');
+          }));
+        }
+
+        // Birthday calendar
+        const y = bdayCalCursor.getFullYear(), m = bdayCalCursor.getMonth();
+        document.getElementById('bdayCalMonth').textContent = `${TR_MONTHS[m]} ${y}`;
+        const grid = document.getElementById('bdayCalGrid');
+        grid.innerHTML = TR_DAYS_SHORT.map(d => `<div class="cal-dow">${d}</div>`).join('');
+        const firstDay = (new Date(y, m, 1).getDay() + 6) % 7;
+        const totalDays = new Date(y, m + 1, 0).getDate();
+        for (let i = 0; i < firstDay; i++) grid.innerHTML += `<div class="cal-day empty"></div>`;
+        for (let d = 1; d <= totalDays; d++) {
+          const hits = state.birthdays.filter(b => {
+            const dt = parseYMD(b.dob);
+            return dt && dt.getMonth() === m && dt.getDate() === d;
+          });
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cal-day' + (hits.length ? ' birthday' : '');
+          btn.innerHTML = `<span>${d}</span>${hits.length ? '<div class="cal-dots"><span class="cal-dot" style="background:#D97706"></span></div>' : ''}`;
+          btn.addEventListener('click', () => {
+            if (hits.length) showToast(`🎂 ${hits.map(h => h.firstName).join(', ')} doğum günü!`);
+          });
+          grid.appendChild(btn);
+        }
+      }
+
+      function compressImageFile(file, maxSize = 480) {
+        return new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement('canvas');
+              let w = img.width, h = img.height;
+              if (w > h && w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; }
+              else if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; }
+              canvas.width = w; canvas.height = h;
+              canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/jpeg', 0.72));
+            };
+            img.src = e.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function openBdayModal(editId = null) {
+        const b = editId ? state.birthdays.find(x => x.id === editId) : null;
+        openModal(b ? 'Kişiyi Düzenle' : 'Doğum Günü Ekle', `
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Ad</label><input class="input" id="mBdayFirst" value="${b ? escapeHTML(b.firstName) : ''}" /></div>
+            <div class="form-group"><label class="form-label">Soyad (isteğe bağlı)</label><input class="input" id="mBdayLast" value="${b ? escapeHTML(b.lastName || '') : ''}" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Doğum tarihi</label><input type="date" class="input" id="mBdayDob" value="${b ? b.dob : ''}" /></div>
+            <div class="form-group"><label class="form-label">Yakınlık</label>
+              <select class="select" id="mBdayClose">
+                <option ${b && b.closeness === 'En yakın' ? 'selected' : ''}>En yakın</option>
+                <option ${b && b.closeness === 'Aile' ? 'selected' : ''}>Aile</option>
+                <option ${b && b.closeness === 'Yakın arkadaş' ? 'selected' : ''}>Yakın arkadaş</option>
+                <option ${b && b.closeness === 'Arkadaş' ? 'selected' : ''}>Arkadaş</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label class="form-label">Fotoğraf (isteğe bağlı)</label><input type="file" accept="image/*" class="input" id="mBdayPhoto" /></div>
+          <div class="form-group"><label class="form-label">Özel notlar</label><input class="input" id="mBdayNotes" value="${b ? escapeHTML(b.notes || '') : ''}" placeholder="Örn: Hediye fikri" /></div>
+          <div class="card-sub mb-1">Hatırlatmalar (yıllık tekrarlanır):</div>
+          <div class="chip-wrap mb-2">
+            <label class="chip active"><input type="checkbox" id="mBdayR7" ${!b || b.r7 ? 'checked' : ''} /> 1 hafta</label>
+            <label class="chip active"><input type="checkbox" id="mBdayR3" ${!b || b.r3 ? 'checked' : ''} /> 3 gün</label>
+            <label class="chip active"><input type="checkbox" id="mBdayR1" ${!b || b.r1 ? 'checked' : ''} /> 1 gün</label>
+          </div>
+          <button class="btn btn-block" id="mBdaySaveBtn" type="button">Kaydet</button>
+        `);
+        document.getElementById('mBdaySaveBtn').addEventListener('click', async () => {
+          const firstName = document.getElementById('mBdayFirst').value.trim();
+          const lastName = document.getElementById('mBdayLast').value.trim();
+          const dob = document.getElementById('mBdayDob').value;
+          const closeness = document.getElementById('mBdayClose').value;
+          const notes = document.getElementById('mBdayNotes').value.trim();
+          if (!firstName || !dob) return showToast('Ad ve doğum tarihi gerekli.');
+          let photo = b ? b.photo : '';
+          const fileInput = document.getElementById('mBdayPhoto');
+          if (fileInput.files && fileInput.files[0]) photo = await compressImageFile(fileInput.files[0], 240);
+          const data = {
+            firstName, lastName, dob, closeness, notes, photo,
+            r7: document.getElementById('mBdayR7').checked,
+            r3: document.getElementById('mBdayR3').checked,
+            r1: document.getElementById('mBdayR1').checked,
+            r0: true, isSample: false
+          };
+          if (b) Object.assign(b, data);
+          else state.birthdays.push({ id: uid(), ...data });
+          saveState(); closeModal(); renderBirthdays(); renderHome();
+          window.ZeynepNativeBridge.scheduleAll();
+          showToast('Doğum günü kaydedildi 🎂');
+        });
+      }
+
+      /* ---------------- MOOD LOGIC ---------------- */
+      let moodRange = 'week';
+      let selectedMoodId = null;
+      function renderMood() {
+        const dateInp = document.getElementById('moodDateInput');
+        if (!dateInp.value) dateInp.value = toYMD();
+        const ymd = dateInp.value;
+        const rec = state.moods[ymd];
+        selectedMoodId = rec ? rec.moodId : null;
+        document.getElementById('moodNoteInput').value = rec ? (rec.note || '') : '';
+
+        const grid = document.getElementById('moodGrid');
+        grid.innerHTML = '';
+        MOODS.forEach(m => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'mood-btn' + (selectedMoodId === m.id ? ' active' : '');
+          b.innerHTML = `<span class="emoji">${m.emoji}</span><span class="label">${m.label}</span>`;
+          b.addEventListener('click', () => {
+            selectedMoodId = m.id;
+            grid.querySelectorAll('.mood-btn').forEach(x => x.classList.remove('active'));
+            b.classList.add('active');
+          });
+          grid.appendChild(b);
+        });
+
+        const days = moodRange === 'month' ? 14 : 7;
+        const today = toYMD();
+        const series = [];
+        for (let i = days - 1; i >= 0; i--) {
+          const d = addDays(today, -i);
+          const dt = parseYMD(d);
+          const m = state.moods[d] ? MOODS.find(x => x.id === state.moods[d].moodId) : null;
+          series.push({ label: moodRange === 'month' ? `${dt.getDate()}` : TR_DAYS_SHORT[(dt.getDay() + 6) % 7], value: m ? m.score : 0 });
+        }
+        renderBarChart('moodChartBox', series, '#C45C84', 0);
+
+        // Observational cycle correlation
+        let inPeriod = [], outPeriod = [];
+        Object.entries(state.moods).forEach(([d, v]) => {
+          const mo = MOODS.find(x => x.id === v.moodId);
+          if (!mo) return;
+          if (isDateInCycle(d)) inPeriod.push(mo.score);
+          else outPeriod.push(mo.score);
+        });
+        const insightEl = document.getElementById('moodCycleInsight');
+        if (inPeriod.length && outPeriod.length) {
+          const avgIn = (inPeriod.reduce((a, b) => a + b, 0) / inPeriod.length).toFixed(1);
+          const avgOut = (outPeriod.reduce((a, b) => a + b, 0) / outPeriod.length).toFixed(1);
+          insightEl.textContent = `Gözlem: Regl günlerindeki ortalama ruh hali puanın ${avgIn}/5, diğer günlerde ${avgOut}/5 görünüyor. (Yalnızca kişisel gözlemdir.)`;
+        } else {
+          insightEl.textContent = 'Daha fazla ruh hali ve regl kaydı eklendikçe olası ilişkiler yalnızca gözlem olarak burada özetlenir.';
+        }
+      }
+
+      /* ---------------- AGENDA LOGIC ---------------- */
+      let agendaTab = 'tasks';
+      let agendaCalCursor = new Date();
+      let agendaSelectedDate = toYMD();
+
+      function renderAgenda() {
+        document.querySelectorAll('#agendaTabs .seg-tab').forEach(b => b.classList.toggle('active', b.dataset.agendaTab === agendaTab));
+        ['tasks','events','calendar','diary'].forEach(p => {
+          document.getElementById(`agenda-${p}-pane`).classList.toggle('hidden', agendaTab !== p);
+        });
+
+        // Tasks
+        const tWrap = document.getElementById('tasksList');
+        if (!state.tasks.length) {
+          tWrap.innerHTML = '<div class="empty-state">Henüz görev eklenmedi.</div>';
+        } else {
+          tWrap.innerHTML = '';
+          const sorted = [...state.tasks].sort((a, b) => Number(a.done) - Number(b.done) || a.date.localeCompare(b.date));
+          sorted.forEach(t => {
+            const div = document.createElement('div');
+            div.className = 'list-item';
+            div.innerHTML = `
+              <button class="check-btn ${t.done ? 'checked' : ''}" type="button" data-toggle-task="${t.id}">✓</button>
+              <div class="list-item-main">
+                <div class="list-item-title ${t.done ? 'done' : ''}">${escapeHTML(t.title)} ${t.isSample ? '<span class="badge badge-amber">Örnek</span>' : ''}</div>
+                <div class="list-item-meta">${formatDateTR(t.date)} • ${escapeHTML(t.repeat || 'Tek seferlik')}</div>
+              </div>
+              <button class="icon-btn" type="button" data-del-task="${t.id}">🗑️</button>
+            `;
+            tWrap.appendChild(div);
+          });
+          tWrap.querySelectorAll('[data-toggle-task]').forEach(b => b.addEventListener('click', () => {
+            const t = state.tasks.find(x => x.id === b.dataset.toggleTask);
+            if (t) { t.done = !t.done; saveState(); renderAgenda(); renderHome(); }
+          }));
+          tWrap.querySelectorAll('[data-del-task]').forEach(b => b.addEventListener('click', () => {
+            state.tasks = state.tasks.filter(x => x.id !== b.dataset.delTask);
+            saveState(); renderAgenda(); renderHome(); showToast('Görev silindi.');
+          }));
+        }
+
+        // Events
+        const eWrap = document.getElementById('eventsList');
+        if (!state.events.length) {
+          eWrap.innerHTML = '<div class="empty-state">Henüz randevu veya önemli gün yok.</div>';
+        } else {
+          eWrap.innerHTML = '';
+          [...state.events].sort((a, b) => a.date.localeCompare(b.date)).forEach(ev => {
+            const div = document.createElement('div');
+            div.className = 'list-item';
+            div.innerHTML = `
+              <div class="list-item-main">
+                <div class="list-item-title">${escapeHTML(ev.title)} <span class="badge badge-lila">${escapeHTML(ev.type || 'Randevu')}</span></div>
+                <div class="list-item-meta">${formatDateTR(ev.date)} ${ev.time ? '• ' + ev.time : ''} ${ev.note ? '• ' + escapeHTML(ev.note) : ''}</div>
+              </div>
+              <button class="icon-btn" type="button" data-del-event="${ev.id}">🗑️</button>
+            `;
+            eWrap.appendChild(div);
+          });
+          eWrap.querySelectorAll('[data-del-event]').forEach(b => b.addEventListener('click', () => {
+            state.events = state.events.filter(x => x.id !== b.dataset.delEvent);
+            saveState(); renderAgenda(); showToast('Kayıt silindi.');
+          }));
+        }
+
+        // Calendar
+        const y = agendaCalCursor.getFullYear(), m = agendaCalCursor.getMonth();
+        document.getElementById('agendaCalMonth').textContent = `${TR_MONTHS[m]} ${y}`;
+        const grid = document.getElementById('agendaCalGrid');
+        grid.innerHTML = TR_DAYS_SHORT.map(d => `<div class="cal-dow">${d}</div>`).join('');
+        const firstDay = (new Date(y, m, 1).getDay() + 6) % 7;
+        const totalDays = new Date(y, m + 1, 0).getDate();
+        for (let i = 0; i < firstDay; i++) grid.innerHTML += `<div class="cal-day empty"></div>`;
+        for (let d = 1; d <= totalDays; d++) {
+          const ymd = `${y}-${pad(m + 1)}-${pad(d)}`;
+          const hasTask = state.tasks.some(t => t.date === ymd);
+          const hasEv = state.events.some(e => e.date === ymd);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cal-day' + (ymd === toYMD() ? ' today' : '') + (ymd === agendaSelectedDate ? ' selected' : '') + (isDateInCycle(ymd) ? ' period' : '');
+          btn.innerHTML = `<span>${d}</span><div class="cal-dots">${hasTask ? '<span class="cal-dot" style="background:var(--mint)"></span>' : ''}${hasEv ? '<span class="cal-dot" style="background:var(--lila-deep)"></span>' : ''}</div>`;
+          btn.addEventListener('click', () => { agendaSelectedDate = ymd; renderAgenda(); });
+          grid.appendChild(btn);
+        }
+        const dayInfo = document.getElementById('agendaSelectedDayInfo');
+        const dtTasks = state.tasks.filter(t => t.date === agendaSelectedDate);
+        const dtEvs = state.events.filter(e => e.date === agendaSelectedDate);
+        dayInfo.innerHTML = `<div class="card-sub"><strong>${formatDateTR(agendaSelectedDate)}:</strong> ${dtTasks.length} görev, ${dtEvs.length} randevu</div>`;
+
+        // Diary
+        const dInp = document.getElementById('diaryDateInput');
+        if (!dInp.value) dInp.value = toYMD();
+        document.getElementById('diaryTextInput').value = state.diary[dInp.value] || '';
+      }
+
+      /* ---------------- LOVE VIEW LOGIC ---------------- */
+      let loveTicker = null;
+      function updateLoveCounter() {
+        const start = parseYMD(state.relationshipStart);
+        if (!start) return;
+        const now = new Date();
+        const diffMs = Math.max(0, now - start);
+        const totalSec = Math.floor(diffMs / 1000);
+        const totalDays = Math.floor(totalSec / 86400);
+        const years = Math.floor(totalDays / 365);
+        const remDays = totalDays % 365;
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const secs = totalSec % 60;
+        const elY = document.getElementById('lcYears');
+        if (!elY) return;
+        elY.textContent = years;
+        document.getElementById('lcDays').textContent = remDays;
+        document.getElementById('lcHours').textContent = hours;
+        document.getElementById('lcSecs').textContent = secs;
+
+        let nextAnn = new Date(now.getFullYear(), start.getMonth(), start.getDate());
+        const todayZero = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        if (nextAnn < todayZero) nextAnn = new Date(now.getFullYear() + 1, start.getMonth(), start.getDate());
+        const annLeft = Math.round((nextAnn - todayZero) / 86400000);
+        document.getElementById('anniversaryCountdown').textContent = annLeft === 0
+          ? 'Bugün yıldönümünüz! Mutlu yıllar! 💍❤️'
+          : `Bir sonraki yıldönümüne ${annLeft} gün kaldı 💕 (${formatDateTR(toYMD(nextAnn))})`;
+      }
+
+      function renderLove() {
+        updateLoveCounter();
+        clearInterval(loveTicker);
+        loveTicker = setInterval(updateLoveCounter, 1000);
+
+        // Letters
+        const lWrap = document.getElementById('lettersList');
+        lWrap.innerHTML = '';
+        if (!state.letters.length) lWrap.innerHTML = '<div class="empty-state">Henüz mektup yok.</div>';
+        state.letters.forEach(l => {
+          const div = document.createElement('div');
+          div.className = 'letter-card';
+          div.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div><strong>${escapeHTML(l.title)}</strong><div class="card-sub">${formatDateTR(l.date)} • Açmak için dokun</div></div>
+              <button class="icon-btn" type="button" data-del-letter="${l.id}">🗑️</button>
+            </div>
+            <div class="letter-body">${escapeHTML(l.body)}</div>
+          `;
+          div.addEventListener('click', (e) => {
+            if (e.target.closest('[data-del-letter]')) return;
+            div.classList.toggle('open');
+            if (div.classList.contains('open')) burstFX(['💌','❤️','✨'], 8);
+          });
+          div.querySelector('[data-del-letter]').addEventListener('click', () => {
+            state.letters = state.letters.filter(x => x.id !== l.id);
+            saveState(); renderLove(); showToast('Mektup silindi.');
+          });
+          lWrap.appendChild(div);
+        });
+
+        // Gallery
+        const gWrap = document.getElementById('galleryGrid');
+        if (!state.gallery.length) {
+          gWrap.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">En güzel fotoğraflarınızı buraya ekleyebilirsin 📷</div>';
+        } else {
+          gWrap.innerHTML = '';
+          state.gallery.forEach(p => {
+            const div = document.createElement('div');
+            div.className = 'gallery-item';
+            div.innerHTML = `
+              <img src="${p.src}" alt="${escapeHTML(p.caption)}" />
+              <div class="gallery-caption">
+                <span>${escapeHTML(p.caption || formatDateTR(p.date))}</span>
+                <button class="icon-btn" style="width:28px;height:28px;font-size:12px;" type="button" data-del-photo="${p.id}">🗑️</button>
+              </div>
+            `;
+            div.querySelector('[data-del-photo]').addEventListener('click', () => {
+              state.gallery = state.gallery.filter(x => x.id !== p.id);
+              saveState(); renderLove(); showToast('Fotoğraf silindi.');
+            });
+            gWrap.appendChild(div);
+          });
+        }
+
+        // Memories
+        const mWrap = document.getElementById('memoriesList');
+        if (!state.memories.length) mWrap.innerHTML = '<div class="empty-state">Henüz anı eklenmedi.</div>';
+        else {
+          mWrap.innerHTML = '';
+          state.memories.forEach(m => {
+            const div = document.createElement('div');
+            div.className = 'list-item';
+            div.innerHTML = `
+              <div class="list-item-main">
+                <div class="list-item-title">${escapeHTML(m.title)}</div>
+                <div class="list-item-meta">${formatDateTR(m.date)}</div>
+                <div style="font-size:12px;margin-top:4px;color:var(--text);">${escapeHTML(m.note)}</div>
+              </div>
+              <button class="icon-btn" type="button" data-del-mem="${m.id}">🗑️</button>
+            `;
+            div.querySelector('[data-del-mem]').addEventListener('click', () => {
+              state.memories = state.memories.filter(x => x.id !== m.id);
+              saveState(); renderLove(); showToast('Anı silindi.');
+            });
+            mWrap.appendChild(div);
+          });
+        }
+      }
+
+      /* ---------------- STATS VIEW ---------------- */
+      let statsRange = 'week';
+      function renderStats() {
+        const days = statsRange === 'month' ? 30 : 7;
+        const today = toYMD();
+        let wSum = 0;
+        for (let i = 0; i < days; i++) wSum += getWaterTotal(addDays(today, -i));
+        document.getElementById('statAvgWater').textContent = `${formatLiters(Math.round(wSum / days))} L`;
+
+        const vitTakenToday = getTodayTakenVits().filter(id => state.vitamins.some(v => v.id === id)).length;
+        const vitPct = state.vitamins.length ? Math.round((vitTakenToday / state.vitamins.length) * 100) : 0;
+        document.getElementById('statVitRate').textContent = `%${vitPct}`;
+        document.getElementById('statTasksDone').textContent = state.tasks.filter(t => t.done).length;
+        const cy = predictCycle();
+        document.getElementById('statCycleAvg').textContent = `${cy.avgCycle} g`;
+
+        renderBarChart('statWaterChart', getWaterSeries(statsRange === 'month' ? 'month' : 'week'), '#5DA9E9', state.waterGoal);
+
+        // Mood distribution chart
+        const counts = MOODS.map(m => ({
+          label: m.emoji,
+          value: Object.values(state.moods).filter(x => x.moodId === m.id).length
+        }));
+        renderBarChart('statMoodChart', counts, '#B89AD9', 0);
+
+        const cList = document.getElementById('statCycleList');
+        cList.innerHTML = state.cycles.length
+          ? [...state.cycles].sort((a,b) => b.start.localeCompare(a.start)).slice(0,5).map(c => `<div class="list-item"><div class="list-item-main"><div class="list-item-title">${formatDateTR(c.start)}</div><div class="list-item-meta">${c.end ? (diffDays(c.start, c.end) + 1) + ' gün sürdü' : 'Devam ediyor'}</div></div></div>`).join('')
+          : '<div class="empty-state">Kayıt yok.</div>';
+
+        const uList = document.getElementById('statUpcomingList');
+        const nextB = state.birthdays.map(b => ({ label: `🎂 ${b.firstName}`, days: getBirthdayInfo(b.dob).daysLeft })).filter(x => x.days >= 0);
+        const nextE = state.events.map(e => ({ label: `📅 ${e.title}`, days: diffDays(today, e.date) })).filter(x => x.days >= 0);
+        const all = [...nextB, ...nextE].sort((a, b) => a.days - b.days).slice(0, 5);
+        uList.innerHTML = all.length
+          ? all.map(x => `<div class="list-item"><div class="list-item-title">${escapeHTML(x.label)}</div><span class="badge badge-pink">${x.days === 0 ? 'Bugün' : x.days + ' gün kaldı'}</span></div>`).join('')
+          : '<div class="empty-state">Yaklaşan kayıt yok.</div>';
+      }
+
+      /* ---------------- SETTINGS VIEW ---------------- */
+      function renderSettings() {
+        document.getElementById('darkModeSwitch').checked = state.theme === 'dark';
+        document.getElementById('animSwitch').checked = !!state.animations;
+        document.getElementById('notifEnabledSwitch').checked = !!state.notifications.enabled;
+        document.getElementById('notifVitTime').value = state.notifications.vitTime || '09:00';
+        document.getElementById('notifWaterInterval').value = state.notifications.waterInterval || 2;
+        document.getElementById('quietStart').value = state.notifications.quietStart || '23:00';
+        document.getElementById('quietEnd').value = state.notifications.quietEnd || '08:00';
+        document.getElementById('pinLockSwitch').checked = !!state.pinEnabled;
+        document.getElementById('pinStatusLabel').textContent = state.pinEnabled ? 'Aktif (4 haneli PIN)' : 'Kapalı';
+        const perm = ('Notification' in window) ? Notification.permission : 'unsupported';
+        document.getElementById('notifPermStatus').textContent = perm === 'granted' ? 'Tarayıcı/WebView izni açık' : perm === 'denied' ? 'İzin reddedildi' : 'İzin verilmedi';
+      }
+
+      /* ---------------- HOME RENDER ---------------- */
+      function renderHome() {
+        const today = toYMD();
+        document.getElementById('homeDate').textContent = formatDateTR(today);
+        document.getElementById('homeGreeting').textContent = getTimeGreeting();
+        document.getElementById('homeQuote').textContent = `"${ROMANTIC_QUOTES[new Date().getDate() % ROMANTIC_QUOTES.length]}"`;
+
+        const cy = predictCycle();
+        document.getElementById('homeCycleVal').textContent = isDateInCycle(today)
+          ? 'Regl aktif'
+          : cy.daysLeft === null ? '-' : cy.delay > 0 ? `+${cy.delay} gün` : `${cy.daysLeft} gün`;
+        document.getElementById('homeCycleMeta').textContent = cy.nextStart ? `Tahmini: ${formatDateTR(cy.nextStart)}` : 'Tarih ekle';
+
+        const vitDone = getTodayTakenVits().filter(id => state.vitamins.some(v => v.id === id)).length;
+        const vitTot = state.vitamins.length;
+        document.getElementById('homeVitVal').textContent = `${vitDone}/${vitTot}`;
+        document.getElementById('homeVitBar').style.width = `${vitTot ? Math.round((vitDone / vitTot) * 100) : 0}%`;
+        document.getElementById('homeVitMeta').textContent = vitTot && vitDone === vitTot ? 'Tümü tamamlandı! ✅' : 'Bugünkü vitaminler';
+
+        const wTot = getWaterTotal(today);
+        document.getElementById('homeWaterVal').textContent = `${formatLiters(wTot)} / ${formatLiters(state.waterGoal)} L`;
+        document.getElementById('homeWaterBar').style.width = `${Math.min(100, Math.round((wTot / state.waterGoal) * 100))}%`;
+        document.getElementById('homeWaterMeta').textContent = wTot >= state.waterGoal ? 'Hedef tamam! 💧' : `${Math.max(0, state.waterGoal - wTot)} ml kaldı`;
+
+        const nextB = state.birthdays.map(b => ({ b, i: getBirthdayInfo(b.dob) })).sort((a, b) => a.i.daysLeft - b.i.daysLeft)[0];
+        document.getElementById('homeBdayVal').textContent = nextB ? nextB.b.firstName : '-';
+        document.getElementById('homeBdayMeta').textContent = nextB ? (nextB.i.daysLeft === 0 ? 'Bugün! 🎉' : `${nextB.i.daysLeft} gün kaldı`) : 'Kişi ekle';
+
+        const mRec = state.moods[today];
+        const mObj = mRec ? MOODS.find(m => m.id === mRec.moodId) : null;
+        document.getElementById('homeMoodVal').textContent = mObj ? `${mObj.emoji} ${mObj.label}` : 'Seçilmedi';
+
+        const pendingTasks = state.tasks.filter(t => !t.done).length;
+        document.getElementById('homeAgendaVal').textContent = `${pendingTasks} görev`;
+
+        const relStart = parseYMD(state.relationshipStart);
+        if (relStart) {
+          const daysTogether = Math.max(0, Math.floor((new Date() - relStart) / 86400000));
+          document.getElementById('homeLoveMeta').textContent = `Birlikte ${daysTogether}. günümüz • Sürpriz kalbi aç ❤️`;
+        }
+      }
+
+      function renderView(id) {
+        if (id === 'home') renderHome();
+        else if (id === 'cycle') renderCycle();
+        else if (id === 'vitamins') renderVitamins();
+        else if (id === 'water') renderWater();
+        else if (id === 'birthdays') renderBirthdays();
+        else if (id === 'mood') renderMood();
+        else if (id === 'agenda') renderAgenda();
+        else if (id === 'love') renderLove();
+        else if (id === 'stats') renderStats();
+        else if (id === 'settings') renderSettings();
+      }
+
+      /* ---------------- EVENT WIRING ---------------- */
+      function bindEvents() {
+        document.getElementById('enterAppBtn').addEventListener('click', () => {
+          document.getElementById('splashScreen').classList.add('hidden');
+          if (state.pinEnabled && state.pin) showPinOverlay('unlock');
+        });
+        setTimeout(() => {
+          const sp = document.getElementById('splashScreen');
+          if (!sp.classList.contains('hidden')) {
+            sp.classList.add('hidden');
+            if (state.pinEnabled && state.pin) showPinOverlay('unlock');
+          }
+        }, 3800);
+
+        document.querySelectorAll('[data-go]').forEach(el => {
+          el.addEventListener('click', () => navigateTo(el.dataset.go));
+        });
+        document.getElementById('statsQuickBtn').addEventListener('click', () => navigateTo('stats'));
+        document.getElementById('settingsQuickBtn').addEventListener('click', () => navigateTo('settings'));
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+          state.theme = state.theme === 'dark' ? 'light' : 'dark';
+          saveState(); applyTheme();
+        });
+        document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+        document.getElementById('modalBackdrop').addEventListener('click', e => {
+          if (e.target.id === 'modalBackdrop') closeModal();
+        });
+
+        // Cycle
+        document.getElementById('openCycleModalBtn').addEventListener('click', () => openCycleModal());
+        document.getElementById('cycleReminderBtn').addEventListener('click', () => {
+          const next = state.notifications.cycleLeadDays === 3 ? 1 : state.notifications.cycleLeadDays + 1;
+          state.notifications.cycleLeadDays = next;
+          saveState(); renderCycle();
+          window.ZeynepNativeBridge.scheduleAll();
+          showToast(`Regl hatırlatması: ${next} gün önce`);
+        });
+        document.getElementById('cyclePrevMonth').addEventListener('click', () => { cycleCalCursor.setMonth(cycleCalCursor.getMonth() - 1); renderCycle(); });
+        document.getElementById('cycleNextMonth').addEventListener('click', () => { cycleCalCursor.setMonth(cycleCalCursor.getMonth() + 1); renderCycle(); });
+        document.getElementById('symptomDateInput').addEventListener('change', e => { selectedSymptomDate = e.target.value; loadSymptomForm(selectedSymptomDate); renderCycle(); });
+        document.getElementById('painSlider').addEventListener('input', e => { document.getElementById('painValLabel').textContent = e.target.value; });
+        document.getElementById('saveSymptomBtn').addEventListener('click', () => {
+          const items = [...document.querySelectorAll('#symptomChips .chip.active')].map(c => c.textContent);
+          const pain = Number(document.getElementById('painSlider').value);
+          const flow = document.getElementById('bleedFlowSelect').value;
+          state.symptoms[selectedSymptomDate] = { items, pain, flow };
+          saveState(); renderCycle(); showToast('Günlük belirtiler kaydedildi 🌸');
+        });
+
+        // Vitamins
+        document.getElementById('openVitModalBtn').addEventListener('click', () => openVitModal());
+
+        // Water
+        document.querySelectorAll('[data-add-water]').forEach(b => b.addEventListener('click', () => addWater(b.dataset.addWater)));
+        document.getElementById('customWaterBtn').addEventListener('click', () => {
+          openModal('Özel Su Miktarı', `
+            <div class="form-group"><label class="form-label">Miktar (ml)</label><input type="number" class="input" id="mWaterMl" value="300" min="50" max="5000" /></div>
+            <button class="btn btn-blue btn-block" id="mWaterSave" type="button">Ekle</button>
+          `);
+          document.getElementById('mWaterSave').addEventListener('click', () => {
+            addWater(document.getElementById('mWaterMl').value); closeModal();
+          });
+        });
+        document.getElementById('waterGoalBtn').addEventListener('click', () => {
+          openModal('Günlük Su Hedefi', `
+            <div class="form-group"><label class="form-label">Günlük hedef (ml)</label><input type="number" class="input" id="mWaterGoal" value="${state.waterGoal}" min="500" max="6000" step="100" /></div>
+            <button class="btn btn-blue btn-block" id="mWaterGoalSave" type="button">Kaydet</button>
+          `);
+          document.getElementById('mWaterGoalSave').addEventListener('click', () => {
+            const g = Number(document.getElementById('mWaterGoal').value);
+            if (!g || g < 500) return showToast('En az 500 ml hedef gir.');
+            state.waterGoal = g; saveState(); closeModal(); renderWater(); renderHome(); showToast('Su hedefi güncellendi 💧');
+          });
+        });
+        document.querySelectorAll('[data-water-range]').forEach(b => b.addEventListener('click', () => {
+          waterChartRange = b.dataset.waterRange;
+          document.querySelectorAll('[data-water-range]').forEach(x => x.classList.toggle('active', x === b));
+          renderWater();
+        }));
+
+        // Birthdays
+        document.getElementById('openBdayModalBtn').addEventListener('click', () => openBdayModal());
+        document.getElementById('bdayPrevMonth').addEventListener('click', () => { bdayCalCursor.setMonth(bdayCalCursor.getMonth() - 1); renderBirthdays(); });
+        document.getElementById('bdayNextMonth').addEventListener('click', () => { bdayCalCursor.setMonth(bdayCalCursor.getMonth() + 1); renderBirthdays(); });
+
+        // Mood
+        document.getElementById('moodDateInput').addEventListener('change', () => renderMood());
+        document.getElementById('saveMoodBtn').addEventListener('click', () => {
+          if (!selectedMoodId) return showToast('Lütfen bir ruh hali seç.');
+          const ymd = document.getElementById('moodDateInput').value || toYMD();
+          state.moods[ymd] = { moodId: selectedMoodId, note: document.getElementById('moodNoteInput').value.trim(), isSample: false };
+          saveState(); renderMood(); renderHome();
+          showToast('Ruh halin kaydedildi 💕');
+        });
+        document.querySelectorAll('[data-mood-range]').forEach(b => b.addEventListener('click', () => {
+          moodRange = b.dataset.moodRange;
+          document.querySelectorAll('[data-mood-range]').forEach(x => x.classList.toggle('active', x === b));
+          renderMood();
+        }));
+
+        // Agenda
+        document.querySelectorAll('#agendaTabs .seg-tab').forEach(b => b.addEventListener('click', () => {
+          agendaTab = b.dataset.agendaTab; renderAgenda();
+        }));
+        document.getElementById('openTaskModalBtn').addEventListener('click', () => {
+          openModal('Yeni Görev', `
+            <div class="form-group"><label class="form-label">Görev</label><input class="input" id="mTaskTitle" placeholder="Örn: Kitap oku" /></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Tarih</label><input type="date" class="input" id="mTaskDate" value="${toYMD()}" /></div>
+              <div class="form-group"><label class="form-label">Tekrar</label><select class="select" id="mTaskRep"><option>Tek seferlik</option><option>Günlük</option><option>Haftalık</option></select></div>
+            </div>
+            <button class="btn btn-block" id="mTaskSave" type="button">Kaydet</button>
+          `);
+          document.getElementById('mTaskSave').addEventListener('click', () => {
+            const title = document.getElementById('mTaskTitle').value.trim();
+            if (!title) return showToast('Görev adını yaz.');
+            state.tasks.push({ id: uid(), title, date: document.getElementById('mTaskDate').value || toYMD(), repeat: document.getElementById('mTaskRep').value, done: false, isSample: false });
+            saveState(); closeModal(); renderAgenda(); renderHome(); showToast('Görev eklendi ✅');
+          });
+        });
+        document.getElementById('openEventModalBtn').addEventListener('click', () => {
+          openModal('Randevu / Önemli Gün', `
+            <div class="form-group"><label class="form-label">Başlık</label><input class="input" id="mEvTitle" placeholder="Örn: Doktor randevusu" /></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Tarih</label><input type="date" class="input" id="mEvDate" value="${toYMD()}" /></div>
+              <div class="form-group"><label class="form-label">Saat</label><input type="time" class="input" id="mEvTime" value="14:00" /></div>
+            </div>
+            <div class="form-group"><label class="form-label">Tür</label><select class="select" id="mEvType"><option>Randevu</option><option>Önemli gün</option><option>Hatırlatıcı</option></select></div>
+            <div class="form-group"><label class="form-label">Not</label><input class="input" id="mEvNote" /></div>
+            <button class="btn btn-block" id="mEvSave" type="button">Kaydet</button>
+          `);
+          document.getElementById('mEvSave').addEventListener('click', () => {
+            const title = document.getElementById('mEvTitle').value.trim();
+            if (!title) return showToast('Başlık gir.');
+            state.events.push({ id: uid(), title, date: document.getElementById('mEvDate').value || toYMD(), time: document.getElementById('mEvTime').value, type: document.getElementById('mEvType').value, note: document.getElementById('mEvNote').value.trim(), isSample: false });
+            saveState(); closeModal(); renderAgenda(); showToast('Kayıt eklendi 🗓️');
+          });
+        });
+        document.getElementById('agendaPrevMonth').addEventListener('click', () => { agendaCalCursor.setMonth(agendaCalCursor.getMonth() - 1); renderAgenda(); });
+        document.getElementById('agendaNextMonth').addEventListener('click', () => { agendaCalCursor.setMonth(agendaCalCursor.getMonth() + 1); renderAgenda(); });
+        document.getElementById('diaryDateInput').addEventListener('change', e => { document.getElementById('diaryTextInput').value = state.diary[e.target.value] || ''; });
+        document.getElementById('saveDiaryBtn').addEventListener('click', () => {
+          const d = document.getElementById('diaryDateInput').value || toYMD();
+          state.diary[d] = document.getElementById('diaryTextInput').value;
+          saveState(); showToast('Günlük notu kaydedildi 📔');
+        });
+
+        // Love
+        const pickSecretMsg = (e) => {
+          const msg = SECRET_MESSAGES[Math.floor(Math.random() * SECRET_MESSAGES.length)];
+          document.getElementById('secretLoveMsg').textContent = msg;
+          if (e) {
+            const r = e.target.getBoundingClientRect();
+            burstFX(['❤️','💕','🌸','✨'], 18, r.left + r.width / 2, r.top + r.height / 2);
+          }
+        };
+        document.getElementById('bigHeartBtn').addEventListener('click', pickSecretMsg);
+        document.getElementById('newLoveQuoteBtn').addEventListener('click', pickSecretMsg);
+        document.getElementById('setRelDateBtn').addEventListener('click', () => {
+          openModal('İlişki Başlangıç Tarihi', `
+            <div class="form-group"><label class="form-label">Başlangıç tarihi</label><input type="date" class="input" id="mRelDate" value="${state.relationshipStart || toYMD()}" /></div>
+            <button class="btn btn-block" id="mRelSave" type="button">Kaydet</button>
+          `);
+          document.getElementById('mRelSave').addEventListener('click', () => {
+            state.relationshipStart = document.getElementById('mRelDate').value;
+            saveState(); closeModal(); updateLoveCounter(); renderHome(); showToast('Tarih güncellendi ❤️');
+          });
+        });
+        document.getElementById('openLetterModalBtn').addEventListener('click', () => {
+          openModal('Yeni Sürpriz Mektup', `
+            <div class="form-group"><label class="form-label">Başlık</label><input class="input" id="mLetTitle" placeholder="Örn: Doğum Günü Notu" /></div>
+            <div class="form-group"><label class="form-label">Mektup</label><textarea class="textarea" id="mLetBody" style="min-height:120px;"></textarea></div>
+            <button class="btn btn-block" id="mLetSave" type="button">Kaydet</button>
+          `);
+          document.getElementById('mLetSave').addEventListener('click', () => {
+            const title = document.getElementById('mLetTitle').value.trim();
+            const body = document.getElementById('mLetBody').value.trim();
+            if (!title || !body) return showToast('Başlık ve mektup gerekli.');
+            state.letters.unshift({ id: uid(), title, body, date: toYMD(), isSample: false });
+            saveState(); closeModal(); renderLove(); showToast('Mektup eklendi 💌');
+          });
+        });
+        document.getElementById('openPhotoModalBtn').addEventListener('click', () => {
+          openModal('Fotoğraf Ekle', `
+            <div class="form-group"><label class="form-label">Fotoğraf seç</label><input type="file" accept="image/*" class="input" id="mPhotoFile" /></div>
+            <div class="form-group"><label class="form-label">Açıklama</label><input class="input" id="mPhotoCap" placeholder="Bu anı anlat..." /></div>
+            <button class="btn btn-block" id="mPhotoSave" type="button">Galeriye Ekle</button>
+          `);
+          document.getElementById('mPhotoSave').addEventListener('click', async () => {
+            const f = document.getElementById('mPhotoFile').files[0];
+            if (!f) return showToast('Lütfen bir fotoğraf seç.');
+            const src = await compressImageFile(f, 520);
+            state.gallery.unshift({ id: uid(), src, caption: document.getElementById('mPhotoCap').value.trim(), date: toYMD() });
+            saveState(); closeModal(); renderLove(); showToast('Fotoğraf eklendi 📷');
+          });
+        });
+        document.getElementById('openMemoryModalBtn').addEventListener('click', () => {
+          openModal('Özel Anı Ekle', `
+            <div class="form-group"><label class="form-label">Başlık</label><input class="input" id="mMemTitle" /></div>
+            <div class="form-group"><label class="form-label">Tarih</label><input type="date" class="input" id="mMemDate" value="${toYMD()}" /></div>
+            <div class="form-group"><label class="form-label">Anı notu</label><textarea class="textarea" id="mMemNote"></textarea></div>
+            <button class="btn btn-block" id="mMemSave" type="button">Kaydet</button>
+          `);
+          document.getElementById('mMemSave').addEventListener('click', () => {
+            const title = document.getElementById('mMemTitle').value.trim();
+            if (!title) return showToast('Başlık gerekli.');
+            state.memories.unshift({ id: uid(), title, date: document.getElementById('mMemDate').value || toYMD(), note: document.getElementById('mMemNote').value.trim(), isSample: false });
+            saveState(); closeModal(); renderLove(); showToast('Anı kaydedildi ✨');
+          });
+        });
+
+        // Stats
+        document.querySelectorAll('[data-stats-range]').forEach(b => b.addEventListener('click', () => {
+          statsRange = b.dataset.statsRange;
+          document.querySelectorAll('[data-stats-range]').forEach(x => x.classList.toggle('active', x === b));
+          renderStats();
+        }));
+
+        // Settings
+        document.getElementById('darkModeSwitch').addEventListener('change', e => { state.theme = e.target.checked ? 'dark' : 'light'; saveState(); applyTheme(); });
+        document.getElementById('animSwitch').addEventListener('change', e => { state.animations = e.target.checked; saveState(); renderAmbient(); });
+        document.getElementById('notifEnabledSwitch').addEventListener('change', async e => {
+          if (e.target.checked) {
+            if ('Notification' in window && Notification.permission !== 'granted') {
+              try {
+                const res = await Notification.requestPermission();
+                if (res !== 'granted') {
+                  e.target.checked = false;
+                  showToast('Bildirim izni verilmedi.');
+                  renderSettings(); return;
+                }
+              } catch (err) {}
+            }
+            state.notifications.enabled = true;
+            window.ZeynepNativeBridge.scheduleAll();
+            showToast('Bildirimler açıldı 🔔');
+          } else {
+            state.notifications.enabled = false;
+            showToast('Bildirimler kapatıldı.');
+          }
+          saveState(); renderSettings();
+        });
+        document.getElementById('saveNotifBtn').addEventListener('click', () => {
+          state.notifications.vitTime = document.getElementById('notifVitTime').value || '09:00';
+          state.notifications.waterInterval = Number(document.getElementById('notifWaterInterval').value) || 2;
+          state.notifications.quietStart = document.getElementById('quietStart').value || '23:00';
+          state.notifications.quietEnd = document.getElementById('quietEnd').value || '08:00';
+          saveState();
+          window.ZeynepNativeBridge.scheduleAll();
+          showToast('Bildirim ayarları kaydedildi.');
+        });
+        document.getElementById('testNotifBtn').addEventListener('click', () => {
+          const ok = window.ZeynepNativeBridge.notifyNow('Zeynep 🌸', 'Çiçeğim, vitaminini almayı unutma. 💊');
+          if (!ok) showToast('Önce bildirim iznini aç (sessiz saatler dışında).');
+          else showToast('Test bildirimi gönderildi!');
+        });
+        document.getElementById('apkGuideBtn').addEventListener('click', () => {
+          openModal('Android WebView APK Köprüsü', `
+            <div class="card-sub">Uygulama kapalıyken arka plan bildirimlerinin çalışması için Android tarafında <strong>AlarmManager</strong> veya <strong>WorkManager</strong> ile <code>AndroidBridge</code> eklemen yeterlidir:</div>
+            <div class="code-box">// Kotlin WebView tarafı:
+webView.addJavascriptInterface(object {
+  @JavascriptInterface
+  fun scheduleNotifications(json: String) {
+    // json içinde: vitamin, su, regl, doğum günü saatleri gelir.
+    // AlarmManager / WorkManager ile yerel bildirim kur.
+  }
+  @JavascriptInterface
+  fun showNotification(title: String, body: String) {
+    // NotificationCompat.Builder ile hemen göster.
+  }
+}, "AndroidBridge")
+
+// Geri tuşu desteği için:
+// onBackPressed(): webView.evaluateJavascript("window.ZeynepHandleBack()")</div>
+          `);
+        });
+        document.getElementById('pinLockSwitch').addEventListener('change', e => {
+          if (e.target.checked) showPinOverlay('set');
+          else { state.pinEnabled = false; saveState(); renderSettings(); showToast('PIN kilidi kapatıldı.'); }
+        });
+        document.getElementById('changePinBtn').addEventListener('click', () => showPinOverlay('set'));
+        document.getElementById('lockNowBtn').addEventListener('click', () => {
+          if (!state.pin) return showPinOverlay('set');
+          state.pinEnabled = true; saveState(); showPinOverlay('unlock');
+        });
+        document.getElementById('bioUnlockBtn').addEventListener('click', () => {
+          if (window.AndroidBridge && typeof window.AndroidBridge.requestBiometric === 'function') {
+            window.AndroidBridge.requestBiometric();
+          }
+        });
+        document.getElementById('exportBackupBtn').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `zeynep-yedek-${toYMD()}.json`;
+          a.click();
+          showToast('Yedek dosyası indirildi 💾');
+        });
+        document.getElementById('importBackupInput').addEventListener('change', e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              state = Object.assign(buildDefaultState(), parsed);
+              saveState(); applyTheme(); renderAmbient(); renderHome(); renderSettings();
+              showToast('Yedek başarıyla yüklendi ✅');
+            } catch (err) {
+              showToast('Geçersiz yedek dosyası.');
+            }
+          };
+          reader.readAsText(file);
+        });
+        document.getElementById('clearSampleBtn').addEventListener('click', () => {
+          openModal('Örnek Verileri Temizle', `
+            <div class="card-sub mb-2">Yalnızca örnek olarak eklenen kayıtlar silinir; senin eklediğin gerçek veriler korunur.</div>
+            <button class="btn btn-danger btn-block" id="confirmClearSample" type="button">Örnek Verileri Sil</button>
+          `);
+          document.getElementById('confirmClearSample').addEventListener('click', () => {
+            state.cycles = state.cycles.filter(x => !x.isSample);
+            state.vitamins = state.vitamins.filter(x => !x.isSample);
+            state.birthdays = state.birthdays.filter(x => !x.isSample);
+            state.tasks = state.tasks.filter(x => !x.isSample);
+            state.events = state.events.filter(x => !x.isSample);
+            state.letters = state.letters.filter(x => !x.isSample);
+            state.memories = state.memories.filter(x => !x.isSample);
+            Object.keys(state.waterLogs).forEach(k => { state.waterLogs[k] = (state.waterLogs[k] || []).filter(l => !l.isSample); });
+            Object.keys(state.moods).forEach(k => { if (state.moods[k] && state.moods[k].isSample) delete state.moods[k]; });
+            saveState(); closeModal(); renderHome(); renderSettings(); showToast('Örnek veriler temizlendi.');
+          });
+        });
+        document.getElementById('resetAllBtn').addEventListener('click', () => {
+          openModal('Tüm Verileri Sil', `
+            <div class="notice-box">Bu işlem cihazındaki tüm Zeynep kayıtlarını kalıcı olarak silecektir. İstersen önce yedek alabilirsin.</div>
+            <button class="btn btn-danger btn-block" id="confirmResetAll" type="button">Evet, Tümünü Sil</button>
+          `);
+          document.getElementById('confirmResetAll').addEventListener('click', () => {
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            state = buildDefaultState();
+            saveState(); closeModal(); applyTheme(); renderAmbient(); renderHome(); renderSettings();
+            showToast('Tüm veriler sıfırlandı.');
+          });
+        });
+      }
+
+      /* ---------------- INIT ---------------- */
+      function init() {
+        applyTheme();
+        renderAmbient();
+        renderPinPad();
+        document.getElementById('splashGreet').textContent = getTimeGreeting();
+        document.getElementById('splashQuote').textContent = `"${ROMANTIC_QUOTES[Math.floor(Math.random() * ROMANTIC_QUOTES.length)]}"`;
+        bindEvents();
+        renderHome();
+      }
+      init();
+    })();
+  </script>
+</body>
+</html>
